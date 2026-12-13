@@ -4,14 +4,13 @@ import { createPinia } from 'pinia';
 import App from './App.vue';
 import router from './router';
 
-// Bootstrap (global)
+// Framework & Plugin Styles
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 
-// Global theme
-import './assets/css/main.css';
 
-// Page-specific styles
+// Global & Page Styles
+import './assets/css/main.css';
 import './assets/css/pages/products-catalog.css';
 import './assets/css/pages/login.css';
 import './assets/css/pages/register.css';

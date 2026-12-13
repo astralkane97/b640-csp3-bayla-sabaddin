@@ -134,7 +134,7 @@ import { ref, computed, onBeforeMount } from 'vue';
 import { useRouter } from 'vue-router';
 import { Notyf } from 'notyf';
 import 'notyf/notyf.min.css';
-import '@/assets/register.css'; // adjust path if your CSS lives elsewhere
+import '@/assets/css/pages/register.css';
 import api from '@/api/axios';
 import { useGlobalStore } from '@/stores/global';
 

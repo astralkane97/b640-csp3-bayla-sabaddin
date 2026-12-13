@@ -1,4 +1,4 @@
-:root {
+.login-page {
   --brand-black: #0a0a0a;
   --brand-white: #ffffff;
   --brand-gray: #8a8a8a;
@@ -13,10 +13,7 @@
   --light-outline-variant: #e3e2e2;
   --font-display: 'Anton', sans-serif;
   --font-body: 'Commissioner', sans-serif;
-}
 
-/* Page shell */
-.login-page {
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -31,7 +28,7 @@
 /* Card */
 .login-card {
   width: 100%;
-  max-width: 28rem; /* max-w-md */
+  max-width: 28rem;
   background: var(--light-surface);
   color: var(--light-on-surface);
   border: 1px solid var(--dark-outline);
@@ -59,6 +56,10 @@
   color: var(--light-on-surface);
 }
 
+.login-logo:hover {
+  color: var(--light-on-surface);
+}
+
 .login-logo-text {
   font-family: var(--font-display);
   font-size: 36px;
@@ -78,9 +79,11 @@
   font-family: var(--font-display);
   font-size: 24px;
   line-height: 28px;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   margin: 0;
   font-weight: 400;
+  color: var(--light-on-surface);
 }
 
 .login-subtitle {
@@ -104,6 +107,8 @@
 }
 
 .login-label {
+  display: block;
+  margin: 0;
   font-size: 12px;
   line-height: 16px;
   letter-spacing: 0.5px;
@@ -199,7 +204,8 @@
   transition: background 100ms ease-out, color 100ms ease-out, border-color 100ms ease-out;
 }
 
-.login-submit:hover:not(:disabled) {
+.login-submit:hover:not(:disabled),
+.login-submit:focus-visible:not(:disabled) {
   background: var(--brand-black);
   color: var(--brand-white);
   border-color: var(--brand-black);
@@ -221,4 +227,10 @@
   margin: 0;
   font-size: 14px;
   color: var(--light-on-surface-muted);
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 24px;
+  }
 }

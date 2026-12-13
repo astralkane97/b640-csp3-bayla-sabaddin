@@ -1,0 +1,69 @@
+:root {
+  --drip-black: #0a0a0a;
+  --drip-white: #ffffff;
+  --drip-accent: #c6ff00;
+  --drip-muted: #5e5e5e;
+  --drip-outline: #e3e2e2;
+  --drip-dark-outline: #464747;
+
+  /* Point Bootstrap's own variables at the DRIP fonts/colors */
+  --bs-body-font-family: 'Commissioner', system-ui, -apple-system, sans-serif;
+  --bs-body-color: var(--drip-black);
+  --bs-body-bg: var(--drip-white);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Commissioner', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--drip-white);
+  color: var(--drip-black);
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.font-headline {
+  font-family: 'Anton', system-ui, sans-serif;
+  letter-spacing: 0.03em;
+  font-weight: 400; 
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  letter-spacing: normal;
+  text-transform: none;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  vertical-align: middle;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+}
+
+.font-mono-drip {
+  font-family: 'Reddit Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}

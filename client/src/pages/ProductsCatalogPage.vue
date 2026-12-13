@@ -1,5 +1,5 @@
 <template>
-  <div class="d-flex flex-column min-vh-100">
+  <div class="products-catalog-page d-flex flex-column min-vh-100">
 
     <!-- Sticky Top Navbar -->
     <header class="sticky-top drip-navbar d-flex align-items-center">
@@ -68,6 +68,7 @@
               type="search"
               class="form-control drip-select"
               placeholder="Search products..."
+              aria-label="Search products"
             />
           </div>
 
@@ -95,6 +96,7 @@
                   type="button"
                   class="drip-size-btn"
                   :class="{ active: selectedSizes.includes(size) }"
+                  :aria-pressed="selectedSizes.includes(size)"
                   @click="toggleSize(size)"
                 >
                   {{ size }}
@@ -106,11 +108,11 @@
           <div>
             <h2 class="drip-label mb-3">Price Range</h2>
             <div class="input-group input-group-sm">
-              <input v-model.number="priceMin" type="number" class="form-control" placeholder="Min" />
+              <input v-model.number="priceMin" type="number" min="0" class="form-control" placeholder="Min" aria-label="Minimum price" />
               <span class="input-group-text">—</span>
-              <input v-model.number="priceMax" type="number" class="form-control" placeholder="Max" />
+              <input v-model.number="priceMax" type="number" min="0" class="form-control" placeholder="Max" aria-label="Maximum price" />
             </div>
-            <button class="btn btn-outline-dark w-100 mt-3" @click="resetFilters">
+            <button type="button" class="btn btn-outline-dark w-100 mt-3 drip-btn-outline" @click="resetFilters">
               Clear Filters
             </button>
           </div>
@@ -127,9 +129,9 @@
           <!-- Empty -->
           <div v-else-if="filteredProducts.length === 0" class="card border-0 shadow-sm text-center py-5">
             <div class="card-body">
-              <h4 class="fw-bold">No products found</h4>
+              <h2 class="drip-empty-title">No products found</h2>
               <p class="drip-muted-text">Try adjusting your filters or search.</p>
-              <button class="btn btn-dark" @click="resetFilters">Reset Filters</button>
+              <button type="button" class="btn btn-dark" @click="resetFilters">Reset Filters</button>
             </div>
           </div>
 
@@ -137,27 +139,33 @@
           <div v-else class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
             <div v-for="product in paginatedProducts" :key="product._id" class="col">
               <article class="card drip-product-card h-100">
-                <router-link :to="`/products/${product._id}`" class="drip-product-media">
-                  <img
-                    :src="product.image || placeholderImg"
-                    :alt="product.name"
-                    loading="lazy"
-                  />
+                <!-- FIX: button no longer nested inside the <a>; link and quick-add are siblings -->
+                <div class="drip-product-media">
+                  <router-link :to="`/products/${product._id}`" class="drip-product-media-link">
+                    <img
+                      :src="product.image || placeholderImg"
+                      :alt="product.name"
+                      loading="lazy"
+                      @error="onImgError"
+                    />
+                  </router-link>
                   <div class="drip-quick-add">
                     <button
                       type="button"
                       class="btn btn-drip-accent w-100"
-                      @click.prevent.stop="addToCart(product)"
+                      @click="addToCart(product)"
                       :disabled="addingToCart === product._id"
                     >
-                      <span v-if="addingToCart === product._id" class="spinner-border spinner-border-sm"></span>
+                      <span v-if="addingToCart === product._id" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
                       <span v-else>Add to Cart</span>
                     </button>
                   </div>
-                </router-link>
+                </div>
                 <div class="card-body p-3">
                   <span class="badge drip-badge mb-2 text-uppercase">{{ product.category }}</span>
-                  <h3 class="drip-product-title">{{ product.name }}</h3>
+                  <h3 class="drip-product-title">
+                    <router-link :to="`/products/${product._id}`">{{ product.name }}</router-link>
+                  </h3>
                   <p class="font-mono-drip mb-0 drip-price">₱{{ formatPrice(product.price) }}</p>
                 </div>
               </article>
@@ -165,8 +173,9 @@
           </div>
 
           <!-- Pagination -->
-          <nav v-if="totalPages > 1" class="mt-4 d-flex justify-content-center gap-2">
+          <nav v-if="totalPages > 1" aria-label="Pagination" class="mt-4 d-flex justify-content-center flex-wrap gap-2">
             <button
+              type="button"
               class="drip-page-btn"
               :disabled="currentPage === 1"
               @click="currentPage--"
@@ -176,13 +185,16 @@
             <button
               v-for="page in totalPages"
               :key="page"
+              type="button"
               class="drip-page-btn"
               :class="{ active: currentPage === page }"
+              :aria-current="currentPage === page ? 'page' : undefined"
               @click="currentPage = page"
             >
               {{ page }}
             </button>
             <button
+              type="button"
               class="drip-page-btn"
               :disabled="currentPage === totalPages"
               @click="currentPage++"
@@ -198,6 +210,7 @@
 
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue';
+import '@/assets/css/pages/products-catalog.css';  
 import { useProductsStore } from '@/stores/products';
 import { useCartStore } from '@/stores/cart';
 
@@ -207,7 +220,20 @@ const cartStore = useCartStore();
 const products = ref([]);
 const loading = ref(true);
 const addingToCart = ref(null);
-const placeholderImg = 'https://via.placeholder.com/600x800?text=No+Image';
+
+// FIX: via.placeholder.com is unreliable — use an inline SVG that always loads
+const placeholderImg =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">' +
+      '<rect width="600" height="800" fill="#f3f0ef"/>' +
+      '<text x="300" y="410" text-anchor="middle" font-family="monospace" font-size="28" fill="#8a8a8a">NO IMAGE</text>' +
+    '</svg>'
+  );
+
+function onImgError(e) {
+  if (e.target.src !== placeholderImg) e.target.src = placeholderImg;
+}
 
 const searchQuery = ref('');
 const selectedCategories = ref([]);
@@ -227,11 +253,14 @@ const categories = computed(() => {
 });
 const sizes = ['S', 'M', 'L', 'XL'];
 
+// v-model.number gives '' when a number input is cleared — treat that as "no limit"
+const hasValue = (v) => v !== null && v !== '' && !Number.isNaN(v);
+
 const filteredProducts = computed(() => {
   let list = [...products.value];
   if (searchQuery.value.trim()) {
-    const q = searchQuery.value.toLowerCase();
-    list = list.filter((p) => p.name.toLowerCase().includes(q));
+    const q = searchQuery.value.trim().toLowerCase();
+    list = list.filter((p) => (p.name || '').toLowerCase().includes(q));
   }
   if (selectedCategories.value.length) {
     list = list.filter((p) => selectedCategories.value.includes(p.category));
@@ -239,13 +268,13 @@ const filteredProducts = computed(() => {
   if (selectedSizes.value.length) {
     list = list.filter((p) => (p.sizes || []).some((s) => selectedSizes.value.includes(s)));
   }
-  if (priceMin.value != null) list = list.filter((p) => p.price >= priceMin.value);
-  if (priceMax.value != null) list = list.filter((p) => p.price <= priceMax.value);
+  if (hasValue(priceMin.value)) list = list.filter((p) => p.price >= priceMin.value);
+  if (hasValue(priceMax.value)) list = list.filter((p) => p.price <= priceMax.value);
 
   switch (sortBy.value) {
     case 'price-asc': list.sort((a, b) => a.price - b.price); break;
     case 'price-desc': list.sort((a, b) => b.price - a.price); break;
-    case 'name-asc': list.sort((a, b) => a.name.localeCompare(b.name)); break;
+    case 'name-asc': list.sort((a, b) => (a.name || '').localeCompare(b.name || '')); break;
     default: list.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
   }
   return list;
@@ -259,7 +288,7 @@ const paginatedProducts = computed(() => {
 
 watch([searchQuery, selectedCategories, selectedSizes, priceMin, priceMax, sortBy], () => {
   currentPage.value = 1;
-});
+}, { deep: true });
 
 function toggleSize(size) {
   const i = selectedSizes.value.indexOf(size);
@@ -278,7 +307,10 @@ function resetFilters() {
 }
 
 function formatPrice(value) {
-  return Number(value || 0).toLocaleString('en-PH', { minimumFractionDigits: 2 });
+  return Number(value || 0).toLocaleString('en-PH', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 }
 
 async function addToCart(product) {
@@ -295,7 +327,7 @@ async function addToCart(product) {
 onMounted(async () => {
   try {
     await productsStore.fetchActiveProducts();
-    products.value = productsStore.products;
+    products.value = productsStore.products || [];
   } catch (err) {
     console.error('Failed to load products:', err);
   } finally {

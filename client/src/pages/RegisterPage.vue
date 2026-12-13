@@ -1,5 +1,5 @@
 <template>
-  <main class="register-page container min-vh-100 d-flex align-items-center justify-content-center py-4">
+  <main class="register-page min-vh-100 d-flex align-items-center justify-content-center py-4 px-3">
     <div class="card drip-card">
       <div class="card-body p-4 p-sm-5 d-flex flex-column gap-4">
 
@@ -12,7 +12,7 @@
           <p class="drip-muted mb-0">Create your member profile for priority access.</p>
         </header>
 
-        <form class="d-flex flex-column gap-3" @submit="handleSubmit">
+        <form class="d-flex flex-column gap-3" @submit.prevent="handleSubmit">
           <!-- Name row -->
           <div class="row g-3">
             <div class="col-6">
@@ -23,6 +23,7 @@
                 type="text"
                 class="form-control"
                 placeholder="Maya"
+                autocomplete="given-name"
                 required
               />
             </div>
@@ -34,12 +35,13 @@
                 type="text"
                 class="form-control"
                 placeholder="Chen"
+                autocomplete="family-name"
                 required
               />
             </div>
           </div>
 
-          <!-- Mobile number (logic expects it) -->
+          <!-- Mobile number -->
           <div>
             <label for="registerMobile" class="form-label drip-label mb-1">Mobile number</label>
             <input
@@ -49,6 +51,7 @@
               class="form-control"
               placeholder="+63 9XX XXX XXXX"
               inputmode="tel"
+              autocomplete="tel"
               required
             />
           </div>
@@ -67,6 +70,7 @@
                 class="form-control"
                 placeholder="maya@drip.store"
                 inputmode="email"
+                autocomplete="email"
                 required
               />
             </div>
@@ -106,7 +110,7 @@
 
           <!-- Submit -->
           <button type="submit" class="btn btn-drip-primary w-100 mt-1" :disabled="!isEnabled || submitting">
-            <span v-if="submitting" class="spinner-border spinner-border-sm me-2"></span>
+            <span v-if="submitting" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
             {{ submitting ? 'Creating...' : 'Create Account' }}
           </button>
         </form>
@@ -126,9 +130,11 @@
 </template>
 
 <script setup>
-import { ref, watch, onBeforeMount } from 'vue';
+import { ref, computed, onBeforeMount } from 'vue';
 import { useRouter } from 'vue-router';
 import { Notyf } from 'notyf';
+import 'notyf/notyf.min.css';
+import '@/assets/register.css'; // adjust path if your CSS lives elsewhere
 import api from '@/api/axios';
 import { useGlobalStore } from '@/stores/global';
 
@@ -143,23 +149,16 @@ const email = ref('');
 const password = ref('');
 const confirmPass = ref('');
 
-const isEnabled = ref(false);
 const submitting = ref(false);
 
-watch([email, password, confirmPass, firstName, lastName, mobileNo], ([newEmail, newPass, newConfirm, newFirst, newLast, newMobile]) => {
-  const allFilled =
-    newEmail !== '' &&
-    newPass !== '' &&
-    newConfirm !== '' &&
-    newFirst !== '' &&
-    newLast !== '' &&
-    newMobile !== '';
-  isEnabled.value = allFilled && newPass === newConfirm;
+const isEnabled = computed(() => {
+  const allFilled = [email, password, confirmPass, firstName, lastName, mobileNo]
+    .every((field) => field.value !== '');
+  return allFilled && password.value === confirmPass.value;
 });
 
-async function handleSubmit(e) {
-  e.preventDefault();
-  if (!isEnabled.value) return;
+async function handleSubmit() {
+  if (!isEnabled.value || submitting.value) return;
 
   submitting.value = true;
 
@@ -190,8 +189,10 @@ async function handleSubmit(e) {
     }
   } catch (err) {
     const status = err.response?.status;
-    if (status === 400 || status === 401 || status === 404 || status === 409) {
-      notyf.error(err.response.data.message);
+    if ([400, 401, 404, 409].includes(status)) {
+      notyf.error(err.response.data?.message || 'Registration failed.');
+    } else if (!err.response) {
+      notyf.error('Cannot reach server. Is it running on port 4000?');
     } else {
       notyf.error('Registration Failed. Please contact administrator.');
     }
@@ -201,7 +202,8 @@ async function handleSubmit(e) {
 }
 
 onBeforeMount(() => {
-  if (globalStore.user?.token) {
+  // Same check as LoginPage so both pages behave consistently
+  if (globalStore.user?.token || localStorage.getItem('token')) {
     router.push({ path: '/products' });
   }
 });

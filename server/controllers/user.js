@@ -45,35 +45,36 @@ module.exports.registerUser = (req, res) => {
     .catch(error => auth.errorHandler(error, req, res));
 };
 
-// Login user
-module.exports.updatePassword = (req, res) => {
-    const newPassword = req.body.newPassword  req.body.password;
-
-    if (!newPassword  newPassword.length < 8) {
-        return res.status(400).send({ message: 'Password must be at least 8 characters long' });
+// Login User
+module.exports.loginUser = (req, res) => {
+    if (!req.body.email || !req.body.email.includes('@')) {
+        return res.status(400).send({ message: 'Invalid email format' });
     }
 
-    return User.findById(req.user.id)
+    return User.findOne({ email: req.body.email })
     .then(user => {
-        if (!user) return res.status(404).send({ message: 'User not found' });
+        if (!user) {
+            return res.status(404).send({ message: 'User not found' });
+        }
 
-        user.password = bcrypt.hashSync(newPassword, 10);
-        return user.save()
-        .then(() => res.status(200).send({ message: 'Password updated successfully' }));
+        const isPasswordCorrect = bcrypt.compareSync(req.body.password, user.password);
+        if (!isPasswordCorrect) {
+            return res.status(401).send({ message: 'Incorrect password' });
+        }
+
+        return res.status(200).send({
+            message: 'Logged in successfully',
+            access: auth.createAccessToken(user)
+        });
     })
     .catch(error => auth.errorHandler(error, req, res));
 };
-
 
 // Check Email Exists
 module.exports.checkEmailExists = (req, res) => {
     return User.findOne({ email: req.body.email })
     .then(user => {
-        if (user) {
-            return res.status(200).send({ exists: true });
-        } else {
-            return res.status(404).send({ exists: false });
-        }
+        return res.status(200).send({ exists: !!user });
     })
     .catch(error => auth.errorHandler(error, req, res));
 };
@@ -115,11 +116,11 @@ module.exports.setAsAdmin = (req, res) => {
     return User.findByIdAndUpdate(req.params.id, { isAdmin: true }, { new: true })
     .then(updatedUser => {
         if (!updatedUser) return res.status(404).send({ message: 'User not found' });
-        updatedUser.password = undefined; // Hide password
+        updatedUser.password = undefined;
         return res.status(200).send({
             success: true,
             message: 'User updated to admin successfully',
-            user: updatedUser // Return the updated user data
+            user: updatedUser
         });
     })
     .catch(error => auth.errorHandler(error, req, res));

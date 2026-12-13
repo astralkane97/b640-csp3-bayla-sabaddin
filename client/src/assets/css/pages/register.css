@@ -6,6 +6,7 @@
   --drip-outline: #e3e2e2;
   --drip-dark-outline: #464747;
 
+  width: 100%; 
   background-color: var(--drip-black);
   color: var(--drip-white);
   font-family: 'Commissioner', sans-serif;
@@ -14,15 +15,6 @@
 
 /* Material icons */
 .register-page .material-symbols-outlined {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  line-height: 1 !important;
-  box-sizing: content-box;
-  overflow: hidden;
-  white-space: nowrap;
-  direction: ltr;
-  vertical-align: middle;
   font-size: 20px;
 }
 
@@ -30,6 +22,7 @@
 .register-page .font-headline {
   font-family: 'Anton', sans-serif;
   letter-spacing: 0.03em;
+  font-weight: 400;
 }
 
 /* Card */
@@ -75,6 +68,10 @@
   padding-bottom: 10px;
 }
 
+.register-page .form-control::placeholder {
+  color: var(--drip-muted);
+}
+
 .register-page .form-control:focus {
   border-color: var(--drip-black);
   box-shadow: 0 0 0 1px var(--drip-black);
@@ -88,6 +85,10 @@
 
 .register-page .input-group .form-control {
   border-left: 0;
+}
+
+.register-page .input-group:focus-within .input-group-text {
+  border-color: var(--drip-black);
 }
 
 /* Primary button */
@@ -112,6 +113,9 @@
 }
 
 .register-page .btn-drip-primary:disabled {
+  background-color: var(--drip-accent);
+  color: var(--drip-black);
+  border-color: var(--drip-accent);
   opacity: 0.5;
   cursor: not-allowed;
 }

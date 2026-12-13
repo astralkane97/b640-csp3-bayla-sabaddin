@@ -1,3 +1,71 @@
+<template>
+
+<main class="login-page">
+    <!-- Login card -->
+    <div class="login-card">
+      <header class="login-header">
+        <router-link to="/" class="login-logo">
+          <span class="login-logo-text">DRIP</span>
+          <span class="login-logo-dot" aria-hidden="true"></span>
+        </router-link>
+        <h1 class="login-title">Member Sign In</h1>
+        <p class="login-subtitle">Access early drops and track your orders.</p>
+      </header>
+
+      <form class="login-form" @submit="handleSubmit">
+        <!-- Email -->
+        <label class="login-field">
+          <span class="login-label">Email</span>
+          <div class="login-input-wrap">
+            <span class="material-symbols-outlined login-input-icon" aria-hidden="true">mail</span>
+            <input
+              v-model="email"
+              type="email"
+              placeholder="you@drip.store"
+              inputmode="email"
+              required
+              class="login-input login-input--icon"
+            />
+          </div>
+        </label>
+
+        <!-- Password -->
+        <label class="login-field">
+          <div class="login-label-row">
+            <span class="login-label">Password</span>
+            <a href="#forgot" class="login-link">Forgot password?</a>
+          </div>
+          <input
+            v-model="password"
+            type="password"
+            placeholder="••••••••••••"
+            autocomplete="current-password"
+            required
+            class="login-input"
+          />
+        </label>
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="login-submit"
+          :disabled="!isEnabled"
+        >
+          Sign In
+        </button>
+      </form>
+
+      <footer class="login-footer">
+        <p>
+          New to DRIP?
+          <router-link to="/register" class="login-link login-link--bold">
+            Create an account
+          </router-link>
+        </p>
+      </footer>
+    </div>
+  </main>
+</template> 
 <script setup>
 
     import { watch, ref, onBeforeMount  } from 'vue';

@@ -1,0 +1,323 @@
+.products-catalog-page {
+  --drip-black: #0a0a0a;
+  --drip-white: #ffffff;
+  --drip-accent: #c6ff00;
+  --drip-muted: #5e5e5e;
+  --drip-dark-muted: #ababab;
+  --drip-surface-container: #f3f0ef;
+  --drip-dark-surface-container: #1b1c1c;
+  --drip-outline: #e3e2e2;
+  --drip-dark-outline: #464747;
+
+  background-color: var(--drip-white);
+  color: var(--drip-black);
+  font-family: 'Commissioner', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Material icons */
+.products-catalog-page .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-size: 22px;
+}
+
+/* Typography */
+.products-catalog-page .font-headline {
+  font-family: 'Anton', sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.products-catalog-page .font-mono-drip {
+  font-family: 'Reddit Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.products-catalog-page .drip-container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.products-catalog-page .drip-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--drip-accent);
+  display: inline-block;
+}
+
+/* Navbar */
+.products-catalog-page .drip-navbar {
+  background-color: var(--drip-white);
+  border-bottom: 1px solid var(--drip-outline);
+  height: 64px;
+}
+
+.products-catalog-page .drip-nav-link {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--drip-muted);
+  text-decoration: none;
+  padding: 4px 0;
+}
+
+.products-catalog-page .drip-nav-link:hover {
+  color: var(--drip-black);
+}
+
+.products-catalog-page .drip-nav-link.active {
+  color: var(--drip-black);
+  border-bottom: 2px solid var(--drip-black);
+}
+
+.products-catalog-page .drip-icon-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--drip-black);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.products-catalog-page .drip-icon-btn:hover {
+  border-color: var(--drip-outline);
+  color: var(--drip-black);
+}
+
+.products-catalog-page .drip-cart-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background-color: var(--drip-accent);
+  color: var(--drip-black);
+  font-family: 'Reddit Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Text helpers */
+.products-catalog-page .drip-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--drip-black);
+}
+
+.products-catalog-page .drip-label-muted {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--drip-muted);
+}
+
+.products-catalog-page .drip-muted-text {
+  color: var(--drip-muted);
+}
+
+.products-catalog-page .drip-black-text {
+  color: var(--drip-black);
+}
+
+.products-catalog-page .drip-mono-sm {
+  font-family: 'Reddit Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.products-catalog-page .drip-display-md {
+  font-family: 'Anton', sans-serif;
+  font-size: 48px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--drip-black);
+  margin: 0;
+}
+
+.products-catalog-page .drip-border-bottom {
+  border-bottom: 1px solid var(--drip-outline);
+}
+
+/* Forms */
+.products-catalog-page .form-select.drip-select,
+.products-catalog-page .form-control.drip-select {
+  border-radius: 2px;
+  border-color: var(--drip-outline);
+  font-size: 14px;
+  color: var(--drip-black);
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.products-catalog-page .form-select.drip-select:focus,
+.products-catalog-page .form-control.drip-select:focus {
+  border-color: var(--drip-black);
+  box-shadow: 0 0 0 1px var(--drip-black);
+}
+
+.products-catalog-page .form-check-input.drip-checkbox {
+  border-radius: 2px;
+  border-color: #8a8a8a;
+}
+
+.products-catalog-page .form-check-input.drip-checkbox:checked {
+  background-color: var(--drip-black);
+  border-color: var(--drip-black);
+}
+
+.products-catalog-page .form-check-input.drip-checkbox:focus {
+  box-shadow: 0 0 0 1px var(--drip-black);
+}
+
+/* Size buttons */
+.products-catalog-page .drip-size-btn {
+  border: 1px solid var(--drip-outline);
+  background-color: var(--drip-white);
+  color: var(--drip-black);
+  border-radius: 2px;
+  font-family: 'Reddit Mono', monospace;
+  font-size: 12px;
+  padding: 8px 0;
+  width: 100%;
+}
+
+.products-catalog-page .drip-size-btn:hover {
+  border-color: var(--drip-black);
+}
+
+.products-catalog-page .drip-size-btn.active {
+  border-color: var(--drip-black);
+  background-color: var(--drip-black);
+  color: var(--drip-white);
+}
+
+/* Product card */
+.products-catalog-page .drip-product-card {
+  background-color: var(--drip-white);
+  border: 1px solid var(--drip-outline);
+  border-radius: 2px;
+  transition: border-color 120ms ease-out;
+}
+
+.products-catalog-page .drip-product-card:hover {
+  border-color: var(--drip-black);
+}
+
+.products-catalog-page .drip-product-media {
+  display: block;
+  background-color: var(--drip-surface-container);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  position: relative;
+  text-decoration: none;
+}
+
+.products-catalog-page .drip-product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.products-catalog-page .drip-quick-add {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+
+.products-catalog-page .drip-product-card:hover .drip-quick-add {
+  opacity: 1;
+}
+
+.products-catalog-page .btn-drip-accent {
+  background-color: var(--drip-accent);
+  color: var(--drip-black);
+  border: 1px solid var(--drip-accent);
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 10px 16px;
+}
+
+.products-catalog-page .btn-drip-accent:hover:not(:disabled) {
+  background-color: var(--drip-black);
+  color: var(--drip-white);
+  border-color: var(--drip-black);
+}
+
+.products-catalog-page .drip-product-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--drip-black);
+  margin-bottom: 4px;
+}
+
+.products-catalog-page .drip-price {
+  font-family: 'Reddit Mono', monospace;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--drip-black);
+}
+
+.products-catalog-page .drip-badge {
+  background: var(--drip-surface-container);
+  color: var(--drip-black);
+  border: 1px solid var(--drip-outline);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Pagination */
+.products-catalog-page .drip-page-btn {
+  border: 1px solid var(--drip-outline);
+  background-color: var(--drip-white);
+  color: var(--drip-black);
+  border-radius: 2px;
+  font-family: 'Reddit Mono', monospace;
+  font-size: 12px;
+  padding: 8px 14px;
+}
+
+.products-catalog-page .drip-page-btn:hover:not(:disabled) {
+  border-color: var(--drip-black);
+}
+
+.products-catalog-page .drip-page-btn.active {
+  border-color: var(--drip-black);
+  background-color: var(--drip-black);
+  color: var(--drip-white);
+}
+
+.products-catalog-page .drip-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

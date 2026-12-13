@@ -1,165 +1,198 @@
 <template>
-  <div class="products-catalog-page">
-    <!-- Page header -->
-    <section class="catalog-header py-4 py-lg-5">
-      <div class="container">
-        <nav aria-label="breadcrumb">
-          <ol class="breadcrumb mb-2">
-            <li class="breadcrumb-item"><router-link to="/">Home</router-link></li>
-            <li class="breadcrumb-item active" aria-current="page">Shop</li>
-          </ol>
+  <div class="d-flex flex-column min-vh-100">
+
+    <!-- Sticky Top Navbar -->
+    <header class="sticky-top drip-navbar d-flex align-items-center">
+      <div class="drip-container w-100 d-flex align-items-center justify-content-between gap-4">
+        <router-link to="/" class="text-decoration-none d-inline-flex align-items-center gap-1">
+          <span class="font-headline fs-3 text-uppercase text-dark">DRIP</span>
+          <span class="drip-dot" aria-hidden="true"></span>
+        </router-link>
+
+        <nav aria-label="Primary" class="d-none d-md-flex align-items-center gap-4">
+          <router-link to="/" class="drip-nav-link">Home</router-link>
+          <router-link to="/products" class="drip-nav-link active">Shop</router-link>
+          <router-link to="/new-drops" class="drip-nav-link">New Drops</router-link>
+          <router-link to="/about" class="drip-nav-link">About</router-link>
         </nav>
-        <h1 class="display-5 fw-bold mb-1">All Products</h1>
-        <p class="catalog-count mb-0">{{ filteredProducts.length }} items available</p>
+
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" aria-label="Search catalog" class="drip-icon-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          </button>
+          <router-link to="/cart" aria-label="Cart" class="drip-icon-btn position-relative">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+            <span v-if="cartCount > 0" class="drip-cart-badge">{{ cartCount }}</span>
+          </router-link>
+          <router-link to="/account" aria-label="Account" class="drip-icon-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          </router-link>
+        </div>
       </div>
-    </section>
+    </header>
 
-    <div class="container py-4 py-lg-5">
-      <div class="row g-4">
-        <!-- Sidebar filters -->
-        <aside class="col-lg-3">
-          <div class="card border-0 shadow-sm catalog-filter-card">
-            <div class="card-body">
-              <h6 class="text-uppercase fw-bold mb-3">Search</h6>
-              <input
-                v-model="searchQuery"
-                type="search"
-                class="form-control mb-4"
-                placeholder="Search products..."
-              />
+    <main class="flex-grow-1 drip-container w-100 py-5">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="d-flex align-items-center gap-2 drip-mono-sm mb-4 drip-muted-text">
+        <router-link to="/" class="text-decoration-none drip-muted-text">HOME</router-link>
+        <span aria-hidden="true">/</span>
+        <span class="drip-black-text">SHOP ALL</span>
+      </nav>
 
-              <h6 class="text-uppercase fw-bold mb-3">Category</h6>
-              <div class="mb-4">
-                <div class="form-check mb-1" v-for="cat in categories" :key="cat">
-                  <input
-                    class="form-check-input"
-                    type="checkbox"
-                    :id="`cat-${cat}`"
-                    :value="cat"
-                    v-model="selectedCategories"
-                  />
-                  <label class="form-check-label" :for="`cat-${cat}`">{{ cat }}</label>
-                </div>
+      <!-- Header + Sort -->
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 pb-4 drip-border-bottom mb-5">
+        <div>
+          <h1 class="drip-display-md mb-1">All Streetwear</h1>
+          <p class="drip-mono-sm mb-0 drip-muted-text">
+            SHOWING {{ paginatedProducts.length }} OF {{ filteredProducts.length }} PIECES
+          </p>
+        </div>
+        <label class="d-flex align-items-center gap-2">
+          <span class="drip-label-muted">Sort</span>
+          <select v-model="sortBy" class="form-select drip-select w-auto">
+            <option value="newest">Newest Drops</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A–Z</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row g-5">
+        <!-- Filter Sidebar -->
+        <aside class="col-12 col-lg-3 d-flex flex-column gap-4">
+          <div class="drip-border-bottom pb-4">
+            <h2 class="drip-label mb-3">Search</h2>
+            <input
+              v-model="searchQuery"
+              type="search"
+              class="form-control drip-select"
+              placeholder="Search products..."
+            />
+          </div>
+
+          <div class="drip-border-bottom pb-4">
+            <h2 class="drip-label mb-3">Category</h2>
+            <div class="d-flex flex-column gap-2">
+              <div class="form-check" v-for="cat in categories" :key="cat">
+                <input
+                  class="form-check-input drip-checkbox"
+                  type="checkbox"
+                  :id="`cat-${cat}`"
+                  :value="cat"
+                  v-model="selectedCategories"
+                />
+                <label class="form-check-label" :for="`cat-${cat}`">{{ cat }}</label>
               </div>
+            </div>
+          </div>
 
-              <h6 class="text-uppercase fw-bold mb-3">Size</h6>
-              <div class="d-flex flex-wrap gap-2 mb-4">
+          <div class="drip-border-bottom pb-4">
+            <h2 class="drip-label mb-3">Size</h2>
+            <div class="row g-2">
+              <div v-for="size in sizes" :key="size" class="col-3">
                 <button
-                  v-for="size in sizes"
-                  :key="size"
                   type="button"
-                  class="btn btn-sm size-toggle"
-                  :class="selectedSizes.includes(size) ? 'btn-dark' : 'btn-outline-secondary'"
+                  class="drip-size-btn"
+                  :class="{ active: selectedSizes.includes(size) }"
                   @click="toggleSize(size)"
                 >
                   {{ size }}
                 </button>
               </div>
-
-              <h6 class="text-uppercase fw-bold mb-3">Price Range</h6>
-              <div class="input-group input-group-sm mb-2">
-                <input v-model.number="priceMin" type="number" class="form-control" placeholder="Min" />
-                <span class="input-group-text">—</span>
-                <input v-model.number="priceMax" type="number" class="form-control" placeholder="Max" />
-              </div>
-
-              <button class="btn btn-outline-dark w-100 mt-3" @click="resetFilters">
-                Clear Filters
-              </button>
             </div>
+          </div>
+
+          <div>
+            <h2 class="drip-label mb-3">Price Range</h2>
+            <div class="input-group input-group-sm">
+              <input v-model.number="priceMin" type="number" class="form-control" placeholder="Min" />
+              <span class="input-group-text">—</span>
+              <input v-model.number="priceMax" type="number" class="form-control" placeholder="Max" />
+            </div>
+            <button class="btn btn-outline-dark w-100 mt-3" @click="resetFilters">
+              Clear Filters
+            </button>
           </div>
         </aside>
 
-        <!-- Product grid -->
-        <main class="col-lg-9">
-          <!-- Sort bar -->
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <small class="catalog-count">
-              Showing {{ paginatedProducts.length }} of {{ filteredProducts.length }}
-            </small>
-            <select v-model="sortBy" class="form-select form-select-sm catalog-sort">
-              <option value="newest">Newest</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="name-asc">Name: A–Z</option>
-            </select>
-          </div>
-
+        <!-- Product Grid -->
+        <section class="col-12 col-lg-9 d-flex flex-column gap-4">
           <!-- Loading -->
           <div v-if="loading" class="text-center py-5">
             <div class="spinner-border" role="status"></div>
-            <p class="mt-3 catalog-count mb-0">Loading products...</p>
+            <p class="mt-3 drip-muted-text mb-0">Loading products...</p>
           </div>
 
           <!-- Empty -->
           <div v-else-if="filteredProducts.length === 0" class="card border-0 shadow-sm text-center py-5">
             <div class="card-body">
               <h4 class="fw-bold">No products found</h4>
-              <p class="catalog-count">Try adjusting your filters or search.</p>
+              <p class="drip-muted-text">Try adjusting your filters or search.</p>
               <button class="btn btn-dark" @click="resetFilters">Reset Filters</button>
             </div>
           </div>
 
           <!-- Grid -->
-          <div v-else class="row g-3 g-md-4">
-            <div v-for="product in paginatedProducts" :key="product._id" class="col-6 col-md-4">
-              <div class="card border-0 shadow-sm h-100 catalog-product-card">
-                <router-link :to="`/products/${product._id}`" class="ratio ratio-1x1 catalog-img-wrap">
+          <div v-else class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+            <div v-for="product in paginatedProducts" :key="product._id" class="col">
+              <article class="card drip-product-card h-100">
+                <router-link :to="`/products/${product._id}`" class="drip-product-media">
                   <img
                     :src="product.image || placeholderImg"
                     :alt="product.name"
-                    class="catalog-img"
                     loading="lazy"
                   />
-                </router-link>
-                <div class="card-body d-flex flex-column p-3">
-                  <span class="badge catalog-badge mb-2 align-self-start text-uppercase">
-                    {{ product.category }}
-                  </span>
-                  <router-link
-                    :to="`/products/${product._id}`"
-                    class="text-decoration-none fw-semibold catalog-product-name"
-                  >
-                    {{ product.name }}
-                  </router-link>
-                  <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
-                    <span class="fw-bold">₱{{ formatPrice(product.price) }}</span>
+                  <div class="drip-quick-add">
                     <button
-                      class="btn btn-sm btn-dark"
-                      @click="addToCart(product)"
+                      type="button"
+                      class="btn btn-drip-accent w-100"
+                      @click.prevent.stop="addToCart(product)"
                       :disabled="addingToCart === product._id"
                     >
                       <span v-if="addingToCart === product._id" class="spinner-border spinner-border-sm"></span>
-                      <span v-else>Add</span>
+                      <span v-else>Add to Cart</span>
                     </button>
                   </div>
+                </router-link>
+                <div class="card-body p-3">
+                  <span class="badge drip-badge mb-2 text-uppercase">{{ product.category }}</span>
+                  <h3 class="drip-product-title">{{ product.name }}</h3>
+                  <p class="font-mono-drip mb-0 drip-price">₱{{ formatPrice(product.price) }}</p>
                 </div>
-              </div>
+              </article>
             </div>
           </div>
 
           <!-- Pagination -->
-          <nav v-if="totalPages > 1" class="mt-5">
-            <ul class="pagination justify-content-center catalog-pagination">
-              <li class="page-item" :class="{ disabled: currentPage === 1 }">
-                <button class="page-link" @click="currentPage--">Previous</button>
-              </li>
-              <li
-                v-for="page in totalPages"
-                :key="page"
-                class="page-item"
-                :class="{ active: currentPage === page }"
-              >
-                <button class="page-link" @click="currentPage = page">{{ page }}</button>
-              </li>
-              <li class="page-item" :class="{ disabled: currentPage === totalPages }">
-                <button class="page-link" @click="currentPage++">Next</button>
-              </li>
-            </ul>
+          <nav v-if="totalPages > 1" class="mt-4 d-flex justify-content-center gap-2">
+            <button
+              class="drip-page-btn"
+              :disabled="currentPage === 1"
+              @click="currentPage--"
+            >
+              Prev
+            </button>
+            <button
+              v-for="page in totalPages"
+              :key="page"
+              class="drip-page-btn"
+              :class="{ active: currentPage === page }"
+              @click="currentPage = page"
+            >
+              {{ page }}
+            </button>
+            <button
+              class="drip-page-btn"
+              :disabled="currentPage === totalPages"
+              @click="currentPage++"
+            >
+              Next
+            </button>
           </nav>
-        </main>
+        </section>
       </div>
-    </div>
+    </main>
   </div>
 </template>
 
@@ -174,7 +207,7 @@ const cartStore = useCartStore();
 const products = ref([]);
 const loading = ref(true);
 const addingToCart = ref(null);
-const placeholderImg = 'https://via.placeholder.com/600x600?text=No+Image';
+const placeholderImg = 'https://via.placeholder.com/600x800?text=No+Image';
 
 const searchQuery = ref('');
 const selectedCategories = ref([]);
@@ -186,11 +219,13 @@ const sortBy = ref('newest');
 const currentPage = ref(1);
 const perPage = 9;
 
+const cartCount = computed(() => cartStore.items?.length || 0);
+
 const categories = computed(() => {
   const set = new Set(products.value.map((p) => p.category).filter(Boolean));
   return [...set];
 });
-const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+const sizes = ['S', 'M', 'L', 'XL'];
 
 const filteredProducts = computed(() => {
   let list = [...products.value];

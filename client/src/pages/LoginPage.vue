@@ -70,7 +70,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onBeforeMount } from 'vue';
+import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { Notyf } from 'notyf';
 import api from '@/api/axios';
@@ -108,7 +108,9 @@ async function handleSubmit() {
       email.value = '';
       password.value = '';
 
-      router.push({ path: '/products' });
+      // ✅ REDIRECT ADMINS TO DASHBOARD, USERS TO PRODUCTS
+      const isAdmin = globalStore.user?.details?.isAdmin === true;
+      router.push({ path: isAdmin ? '/admin' : '/products' });
     } else {
       notyf.error('Login failed — no token returned.');
     }
@@ -127,9 +129,4 @@ async function handleSubmit() {
     submitting.value = false;
   }
 }
-
-onBeforeMount(() => {
-  const token = localStorage.getItem('token');
-  if (token) router.push({ path: '/products' });
-});
 </script>

@@ -24,7 +24,7 @@
             <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
             <span v-if="cartCount > 0" class="drip-cart-badge">{{ cartCount }}</span>
           </router-link>
-          <router-link to="/account" aria-label="Account" class="drip-icon-btn">
+          <router-link to="/login" aria-label="Account" class="drip-icon-btn">
             <span class="material-symbols-outlined" aria-hidden="true">person</span>
           </router-link>
         </div>
@@ -139,7 +139,6 @@
           <div v-else class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
             <div v-for="product in paginatedProducts" :key="product._id" class="col">
               <article class="card drip-product-card h-100">
-                <!-- FIX: button no longer nested inside the <a>; link and quick-add are siblings -->
                 <div class="drip-product-media">
                   <router-link :to="`/products/${product._id}`" class="drip-product-media-link">
                     <img
@@ -210,7 +209,6 @@
 
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue';
-import '@/assets/css/pages/products-catalog.css';  
 import { useProductsStore } from '@/stores/products';
 import { useCartStore } from '@/stores/cart';
 
@@ -221,7 +219,6 @@ const products = ref([]);
 const loading = ref(true);
 const addingToCart = ref(null);
 
-// FIX: via.placeholder.com is unreliable — use an inline SVG that always loads
 const placeholderImg =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
@@ -253,7 +250,6 @@ const categories = computed(() => {
 });
 const sizes = ['S', 'M', 'L', 'XL'];
 
-// v-model.number gives '' when a number input is cleared — treat that as "no limit"
 const hasValue = (v) => v !== null && v !== '' && !Number.isNaN(v);
 
 const filteredProducts = computed(() => {

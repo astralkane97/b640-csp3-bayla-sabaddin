@@ -49,7 +49,7 @@
               v-model="mobileNo"
               type="tel"
               class="form-control"
-              placeholder="+63 9XX XXX XXXX"
+              placeholder="09171234567"
               inputmode="tel"
               autocomplete="tel"
               required
@@ -130,17 +130,14 @@
 </template>
 
 <script setup>
-import { ref, computed, onBeforeMount } from 'vue';
+import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { Notyf } from 'notyf';
-import 'notyf/notyf.min.css';
 import '@/assets/css/pages/register.css';
 import api from '@/api/axios';
-import { useGlobalStore } from '@/stores/global';
 
 const router = useRouter();
 const notyf = new Notyf();
-const globalStore = useGlobalStore();
 
 const firstName = ref('');
 const lastName = ref('');
@@ -200,11 +197,4 @@ async function handleSubmit() {
     submitting.value = false;
   }
 }
-
-onBeforeMount(() => {
-  // Same check as LoginPage so both pages behave consistently
-  if (globalStore.user?.token || localStorage.getItem('token')) {
-    router.push({ path: '/products' });
-  }
-});
 </script>

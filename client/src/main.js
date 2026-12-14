@@ -15,6 +15,7 @@ import './assets/css/pages/login.css';
 import './assets/css/pages/register.css';
 import './assets/css/pages/home.css';
 import './assets/css/pages/product-detail.css';
+import './assets/css/pages/admin-dashboard.css';
 
 const app = createApp(App);
 app.use(createPinia());

@@ -1,0 +1,111 @@
+.home-page {
+  --drip-black: #0a0a0a;
+  --drip-white: #ffffff;
+  --drip-accent: #c6ff00;
+  --drip-muted: #5e5e5e;
+  --drip-dark-muted: #ababab;
+  --drip-surface-container: #f3f0ef;
+  --drip-outline: #e3e2e2;
+  
+  background-color: var(--drip-white);
+  color: var(--drip-black);
+  font-family: 'Commissioner', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.home-page .font-headline { font-family: 'Anton', sans-serif; letter-spacing: 0.03em; font-weight: 400; }
+.home-page .drip-muted-text { color: var(--drip-muted); }
+.home-page .text-muted-custom { color: var(--drip-dark-muted); font-size: 18px; }
+.home-page .drip-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.home-page .drip-dot { width: 8px; height: 8px; background-color: var(--drip-accent); display: inline-block; }
+
+/* Navbar Overrides */
+.home-page .drip-navbar { background-color: var(--drip-white); border-bottom: 1px solid var(--drip-outline); height: 64px; }
+.home-page .drip-nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--drip-muted); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.home-page .drip-nav-link:hover { color: var(--drip-black); }
+.home-page .drip-nav-link.active { color: var(--drip-black); border-bottom-color: var(--drip-black); }
+.home-page .drip-icon-btn { width: 40px; height: 40px; border: 1px solid transparent; border-radius: 2px; color: var(--drip-black); background: transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.home-page .drip-icon-btn:hover { border-color: var(--drip-outline); }
+.home-page .drip-cart-badge { position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px; background-color: var(--drip-accent); color: var(--drip-black); font-family: 'Reddit Mono', monospace; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Hero Section */
+.home-page .drip-hero {
+  position: relative;
+  background-color: var(--drip-black);
+  color: var(--drip-white);
+  overflow: hidden;
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+@media (min-width: 992px) {
+  .home-page .drip-hero {
+    min-height: 600px;
+    padding-top: 0;
+    padding-bottom: 0;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.home-page .drip-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  opacity: 0.75;
+}
+
+@media (min-width: 992px) {
+  .home-page .drip-hero-img {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.home-page .drip-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 10, 10, 1) 0%, rgba(10, 10, 10, 0.6) 50%, rgba(10, 10, 10, 0.2) 100%);
+}
+
+@media (min-width: 992px) {
+  .home-page .drip-hero-overlay {
+    background: linear-gradient(to right, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.5) 50%, rgba(10, 10, 10, 0) 100%);
+  }
+}
+
+.home-page .drip-display-lg {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(40px, 8vw, 72px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  max-width: 800px;
+}
+
+.home-page .drip-headline-lg {
+  font-family: 'Anton', sans-serif;
+  font-size: 36px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--drip-black);
+}
+
+/* Buttons & Badges */
+.home-page .btn-drip-accent { background-color: var(--drip-accent); color: var(--drip-black); border: 1px solid var(--drip-accent); border-radius: 2px; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 12px 28px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; transition: all 0.2s ease; }
+.home-page .btn-drip-accent:hover { background-color: var(--drip-white); color: var(--drip-black); border-color: var(--drip-white); }
+.home-page .drip-badge-accent { background-color: var(--drip-accent); color: var(--drip-black); border-radius: 2px; padding: 4px 10px; display: inline-flex; align-items: center; }
+.home-page .drip-label { font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--drip-black); }
+.home-page .drip-label-sm { font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+
+/* Product Cards (Same as Catalog) */
+.home-page .drip-product-card { background-color: var(--drip-white); border: 1px solid var(--drip-outline); border-radius: 2px; transition: border-color 120ms ease-out; overflow: hidden; }
+.home-page .drip-product-card:hover { border-color: var(--drip-black); }
+.home-page .drip-product-media { background-color: var(--drip-surface-container); aspect-ratio: 3 / 4; overflow: hidden; position: relative; }
+.home-page .drip-product-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 250ms ease-out; }
+.home-page .drip-product-card:hover .drip-product-media img { transform: scale(1.04); }
+.home-page .drip-product-title { font-family: 'Commissioner', sans-serif; font-size: 16px; font-weight: 600; color: var(--drip-black); margin-bottom: 4px; }
+.home-page .drip-product-title a { color: inherit; text-decoration: none; }
+.home-page .drip-product-title a:hover { text-decoration: underline; }
+.home-page .drip-price { font-family: 'Reddit Mono', monospace; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--drip-black); }
+.home-page .drip-badge { background: var(--drip-surface-container); color: var(--drip-black); border: 1px solid var(--drip-outline); border-radius: 2px; font-size: 11px; font-weight: 600; }

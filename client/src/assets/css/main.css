@@ -6,7 +6,6 @@
   --drip-outline: #e3e2e2;
   --drip-dark-outline: #464747;
 
-  /* Point Bootstrap's own variables at the DRIP fonts/colors */
   --bs-body-font-family: 'Commissioner', system-ui, -apple-system, sans-serif;
   --bs-body-color: var(--drip-black);
   --bs-body-bg: var(--drip-white);

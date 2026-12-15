@@ -32,20 +32,27 @@
         </nav>
       </div>
 
-      <div class="p-4 d-flex align-items-center gap-2 sidebar-footer">
-        <div class="d-flex align-items-center justify-content-center font-headline avatar-circle">
-          {{ userInitials }}
+      <!-- Sidebar Footer (with Logout) -->
+      <div class="p-4 d-flex align-items-center justify-content-between gap-2 sidebar-footer">
+        <div class="d-flex align-items-center gap-2">
+          <div class="d-flex align-items-center justify-content-center font-headline avatar-circle">
+            {{ userInitials }}
+          </div>
+          <div>
+            <p class="mb-0 text-white fw-semibold small">{{ userName }}</p>
+            <p class="mb-0 drip-mono-sm text-muted-dark">STORE LEAD</p>
+          </div>
         </div>
-        <div>
-          <p class="mb-0 text-white fw-semibold small">{{ userName }}</p>
-          <p class="mb-0 drip-mono-sm text-muted-dark">STORE LEAD</p>
-        </div>
+        <router-link to="/logout" aria-label="Logout" class="drip-icon-btn text-white">
+          <span class="material-symbols-outlined">logout</span>
+        </router-link>
       </div>
     </aside>
 
     <!-- Main Content -->
     <main class="flex-grow-1 p-4 p-lg-5 d-flex flex-column gap-4 main-content-area">
 
+      <!-- ============ DASHBOARD TAB ============ -->
       <template v-if="activeTab === 'dashboard'">
         <header class="d-flex flex-wrap align-items-center justify-content-between gap-3">
           <div>
@@ -163,6 +170,7 @@
         </template>
       </template>
 
+      <!-- ============ PRODUCTS TAB ============ -->
       <template v-if="activeTab === 'products'">
         <header class="d-flex flex-wrap align-items-center justify-content-between gap-3">
           <div>
@@ -222,8 +230,8 @@
 
     </main>
 
+    <!-- Modals -->
     <CreateProduct ref="createModalRef" @create-success="fetchProducts" />
-
     <EditProduct ref="editModalRef" @edit-success="fetchProducts" />
   </div>
 </template>
@@ -234,7 +242,6 @@ import { useRouter } from 'vue-router';
 import { Notyf } from 'notyf';
 import api from '@/api/axios';
 import { useGlobalStore } from '@/stores/global';
-
 
 import CreateProduct from '@/components/admin/CreateProduct.vue';
 import RetrieveProduct from '@/components/admin/RetrieveProduct.vue';

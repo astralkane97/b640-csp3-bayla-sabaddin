@@ -10,16 +10,15 @@ const routes = [
   },
   { path: '/login', name: 'login', component: () => import('@/pages/LoginPage.vue') },
   { path: '/register', name: 'register', component: () => import('@/pages/RegisterPage.vue') },
-
-  // ⬇️ ADMIN ROUTE
+  { path: '/logout', name: 'logout', component: () => import('@/pages/LogoutPage.vue') },
+  { path: '/cart', name: 'cart', component: () => import('@/pages/CartPage.vue') },
+  { path: '/checkout', name: 'checkout', component: () => import('@/pages/CheckoutPage.vue') },
   {
     path: '/admin',
     name: 'admin-dashboard',
     component: () => import('@/pages/admin/AdminDashboard.vue'),
   },
-
   { path: '/account', redirect: '/login' },
-  { path: '/cart', redirect: '/products' },
   { path: '/new-drops', redirect: '/products' },
   { path: '/about', redirect: '/products' },
 ];

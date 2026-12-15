@@ -1,0 +1,92 @@
+.logout-page {
+  --drip-black: #0a0a0a;
+  --drip-white: #ffffff;
+  --drip-accent: #c6ff00;
+  --drip-muted: #5e5e5e;
+  --drip-outline: #e3e2e2;
+
+  background-color: var(--drip-black);
+  color: var(--drip-white);
+  font-family: 'Commissioner', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding: 24px;
+}
+
+.logout-card {
+  background-color: var(--drip-white);
+  color: var(--drip-black);
+  border: 1px solid var(--drip-outline);
+  border-radius: 2px;
+  padding: 40px 32px;
+  max-width: 420px;
+  width: 100%;
+}
+
+.logout-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background-color: var(--drip-accent);
+  border-radius: 2px;
+}
+
+.logout-icon {
+  font-size: 32px !important;
+  color: var(--drip-black);
+}
+
+.logout-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 28px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+
+.logout-subtitle {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--drip-muted);
+  margin: 0;
+}
+
+/* Buttons — matching the rest of the site */
+.logout-page .btn-drip-primary {
+  background-color: var(--drip-accent);
+  color: var(--drip-black);
+  border: 1px solid var(--drip-accent);
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  text-decoration: none;
+}
+
+.logout-page .btn-drip-primary:hover {
+  background-color: var(--drip-black);
+  color: var(--drip-white);
+  border-color: var(--drip-black);
+}
+
+.logout-page .btn-drip-secondary {
+  background-color: var(--drip-white);
+  color: var(--drip-black);
+  border: 1px solid var(--drip-black);
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  text-decoration: none;
+}
+
+.logout-page .btn-drip-secondary:hover {
+  background-color: var(--drip-black);
+  color: var(--drip-white);
+}

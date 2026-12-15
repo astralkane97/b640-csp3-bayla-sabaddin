@@ -24,7 +24,14 @@
             <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
             <span v-if="cartCount > 0" class="drip-cart-badge">{{ cartCount }}</span>
           </router-link>
-          <router-link to="/login" aria-label="Account" class="drip-icon-btn">
+
+          <!-- LOGOUT ICON IF LOGGED IN -->
+          <router-link v-if="isLoggedIn" to="/logout" aria-label="Logout" class="drip-icon-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+          </router-link>
+          
+          <!-- LOGIN ICON IF NOT LOGGED IN -->
+          <router-link v-else to="/login" aria-label="Account" class="drip-icon-btn">
             <span class="material-symbols-outlined" aria-hidden="true">person</span>
           </router-link>
         </div>
@@ -211,8 +218,6 @@
 import { ref, computed, onMounted, watch } from 'vue';
 import { useProductsStore } from '@/stores/products';
 import { useCartStore } from '@/stores/cart';
-import AddToCart from "../components/AddToCart.vue";
-
 
 const productsStore = useProductsStore();
 const cartStore = useCartStore();
@@ -244,6 +249,7 @@ const sortBy = ref('newest');
 const currentPage = ref(1);
 const perPage = 9;
 
+const isLoggedIn = computed(() => !!localStorage.getItem('token'));
 const cartCount = computed(() => cartStore.items?.length || 0);
 
 const categories = computed(() => {

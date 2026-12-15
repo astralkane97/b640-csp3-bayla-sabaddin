@@ -1,0 +1,182 @@
+.cart-page {
+  --drip-black: #0a0a0a;
+  --drip-white: #ffffff;
+  --drip-accent: #c6ff00;
+  --drip-muted: #5e5e5e;
+  --drip-outline: #e3e2e2;
+  --drip-surface-container: #f3f0ef;
+
+  background-color: var(--drip-white);
+  color: var(--drip-black);
+  font-family: 'Commissioner', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cart-page .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-size: 22px;
+}
+
+.cart-page .font-headline { font-family: 'Anton', sans-serif; letter-spacing: 0.03em; font-weight: 400; }
+.cart-page .font-mono-drip { font-family: 'Reddit Mono', monospace; font-variant-numeric: tabular-nums; }
+.cart-page .drip-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.cart-page .drip-dot { width: 8px; height: 8px; background-color: var(--drip-accent); display: inline-block; }
+
+/* Navbar */
+.cart-page .drip-navbar { background-color: var(--drip-white); border-bottom: 1px solid var(--drip-outline); height: 64px; }
+.cart-page .drip-nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--drip-muted); text-decoration: none; padding: 4px 0; }
+.cart-page .drip-nav-link:hover { color: var(--drip-black); }
+.cart-page .drip-icon-btn { width: 40px; height: 40px; border: 1px solid transparent; border-radius: 2px; color: var(--drip-black); background: transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.cart-page .drip-icon-btn:hover { border-color: var(--drip-outline); }
+.cart-page .drip-cart-badge { position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px; background-color: var(--drip-accent); color: var(--drip-black); font-family: 'Reddit Mono', monospace; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Typography */
+.cart-page .drip-label { font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+.cart-page .drip-label-lg { font-size: 14px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+.cart-page .drip-mono-sm { font-family: 'Reddit Mono', monospace; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.cart-page .drip-mono-md { font-family: 'Reddit Mono', monospace; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.cart-page .drip-muted-text { color: var(--drip-muted); }
+.cart-page .drip-border-bottom { border-bottom: 1px solid var(--drip-outline); }
+
+.cart-page .drip-display-md {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.cart-page .drip-headline-md {
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+  line-height: 1.15;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.cart-page .drip-empty-title {
+  font-family: 'Commissioner', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Cards */
+.cart-page .drip-card {
+  background-color: var(--drip-white);
+  border: 1px solid var(--drip-outline);
+  border-radius: 2px;
+}
+
+/* Item row */
+.cart-page .drip-item-thumb {
+  width: 96px;
+  height: 112px;
+  object-fit: cover;
+  background-color: var(--drip-surface-container);
+  border: 1px solid var(--drip-outline);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.cart-page .cart-item-row:last-child {
+  border-bottom: 0 !important;
+}
+
+.cart-page .cart-item-title {
+  font-size: 18px;
+}
+
+/* Quantity stepper */
+.cart-page .drip-qty-box {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--drip-outline);
+  border-radius: 2px;
+  background-color: var(--drip-white);
+}
+
+.cart-page .drip-qty-btn {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--drip-black);
+  font-family: 'Reddit Mono', monospace;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cart-page .drip-qty-btn:hover:not(:disabled) {
+  background-color: var(--drip-surface-container);
+}
+
+.cart-page .drip-qty-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.cart-page .qty-display {
+  width: 40px;
+}
+
+/* Remove button */
+.cart-page .drip-remove-btn {
+  border: 0;
+  background: transparent;
+  color: var(--drip-muted);
+  padding: 4px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.cart-page .drip-remove-btn:hover {
+  color: #ba1a1a;
+}
+
+/* Buttons */
+.cart-page .drip-btn-accent {
+  background-color: var(--drip-accent);
+  color: var(--drip-black);
+  border: 1px solid var(--drip-accent);
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 14px 24px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cart-page .drip-btn-accent:hover {
+  background-color: var(--drip-black);
+  color: var(--drip-white);
+  border-color: var(--drip-black);
+}
+
+.cart-page .drip-btn-outline {
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 10px 16px;
+}
+
+.cart-page .clear-cart-link {
+  color: var(--drip-muted);
+}

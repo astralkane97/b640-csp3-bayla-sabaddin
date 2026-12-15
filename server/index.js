@@ -16,12 +16,11 @@ const app = express();
    ============================================ */
 app.use(express.json());
 
-// CORS — allow Vue dev server + deployed client
 const corsOptions = {
     origin: [
-        'http://localhost:5173',   // Vite dev server (Vue)
-        'http://localhost:8000',   // legacy / Postman
-        process.env.CLIENT_URL     // deployed frontend (optional)
+        'http://localhost:5173',
+        'http://localhost:8000',
+        process.env.CLIENT_URL
     ].filter(Boolean),
     credentials: true,
     optionsSuccessStatus: 200
@@ -49,7 +48,6 @@ app.use("/products", productRoutes);
 app.use("/cart", cartRoutes);
 app.use("/orders", orderRoutes);
 
-// Health check (useful for testing the server is up)
 app.get("/", (req, res) => {
     res.send({ message: "DRIP API is running" });
 });

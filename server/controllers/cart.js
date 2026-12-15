@@ -37,18 +37,19 @@ module.exports.addToCart = (req, res) => {
 				});
 
 				return newCart.save()
-				.then(savedCart => res.status(201).send({
+				.then(savedCart => savedCart.populate('cartItems.productId'))
+				.then(populatedCart => res.status(201).send({
 					message: 'Item added to cart successfully',
-					cart: savedCart
+					cart: populatedCart
 				}))
 				.catch(error => errorHandler(error, req, res));
-            } // <-- CRITICAL FIX: This closing brace was missing in your code!
+			}
 
 			const itemIndex = cart.cartItems.findIndex(item => item.productId.toString() === productId);
 
 			if (itemIndex > -1) {
 				cart.cartItems[itemIndex].quantity += qty;
-				cart.cartItems[itemIndex].subtotal = cart.cartItems[itemIndex].quantity * product.price
+				cart.cartItems[itemIndex].subtotal = cart.cartItems[itemIndex].quantity * product.price;
 			} else {
 				cart.cartItems.push({ productId, quantity: qty, subtotal });
 			}
@@ -56,37 +57,38 @@ module.exports.addToCart = (req, res) => {
 			cart.totalPrice = cart.cartItems.reduce((sum, item) => sum + item.subtotal, 0);
 
 			return cart.save()
-			.then(updatedCart => res.status(200).send({
+			.then(updatedCart => updatedCart.populate('cartItems.productId'))
+			.then(populatedCart => res.status(200).send({
 				message: "Cart updated successfully",
-				cart: updatedCart
+				cart: populatedCart
 			}))
-            .catch(error => errorHandler(error, req, res));
-        })
-        .catch(error => errorHandler(error, req, res));
-    })
-    .catch(error => errorHandler(error, req, res));
+			.catch(error => errorHandler(error, req, res));
+		})
+		.catch(error => errorHandler(error, req, res));
+	})
+	.catch(error => errorHandler(error, req, res));
 };
 
-//[SECTION] Retrieve Cart Workflow
+// [SECTION] Retrieve Cart Workflow
 module.exports.getCart = (req, res) => {
 	if(req.user.isAdmin) {
-		return res.status(403).send({ message: 'Action Forbidden. Admins cannot view a shopping cart' })
+		return res.status(403).send({ message: 'Action Forbidden. Admins cannot view a shopping cart' });
 	}
 
 	const userId = req.user.id;
 
 	return Cart.findOne({ userId: userId })
-	.then(cart =>{
+	.populate('cartItems.productId')
+	.then(cart => {
 		if(!cart) {
-			return res.status(404).send({message: 'No cart found for this user'});
+			return res.status(404).send({ message: 'No cart found for this user' });
 		}
-
 		return res.status(200).send({ cart: cart });
 	})
 	.catch(error => errorHandler(error, req, res));
 };
 
-//[SECTION] Update Cart Quantity
+// [SECTION] Update Cart Quantity
 module.exports.updateCartQuantity = (req, res) => {
     if (req.user.isAdmin) {
         return res.status(403).send({ message: 'Action Forbidden. Admins cannot modify a shopping cart' });
@@ -95,7 +97,6 @@ module.exports.updateCartQuantity = (req, res) => {
     const userId = req.user.id;
     const { productId, quantity } = req.body;
 
-    // Validate input
     if (!productId || quantity === undefined) {
         return res.status(400).send({ message: 'Product ID and quantity are required' });
     }
@@ -105,14 +106,12 @@ module.exports.updateCartQuantity = (req, res) => {
         return res.status(400).send({ message: 'Quantity must be a positive integer' });
     }
 
-    // Find the user's cart
     return Cart.findOne({ userId: userId })
     .then(cart => {
         if (!cart) {
             return res.status(404).send({ message: 'No cart found for this user' });
         }
 
-        // Check if product exists in cartItems
         const itemIndex = cart.cartItems.findIndex(
             item => item.productId.toString() === productId
         );
@@ -121,7 +120,6 @@ module.exports.updateCartQuantity = (req, res) => {
             return res.status(404).send({ message: 'Item not found in cart' });
         }
 
-        // Fetch the product to use the current price for the subtotal
         return Product.findById(productId)
         .then(product => {
             if (!product) {
@@ -134,9 +132,10 @@ module.exports.updateCartQuantity = (req, res) => {
             cart.totalPrice = cart.cartItems.reduce((sum, item) => sum + item.subtotal, 0);
 
             return cart.save()
-            .then(updatedCart => res.status(200).send({
+            .then(updatedCart => updatedCart.populate('cartItems.productId'))
+            .then(populatedCart => res.status(200).send({
                 message: 'Cart item quantity updated successfully',
-                cart: updatedCart
+                cart: populatedCart
             }))
             .catch(error => errorHandler(error, req, res));
         })
@@ -148,9 +147,9 @@ module.exports.updateCartQuantity = (req, res) => {
 // [SECTION] Remove from Cart
 module.exports.removeFromCart = (req, res) => {
 	if(req.user.isAdmin === true) {
-        return res.status(403).send({ message: 'Action Forbidden. Admins cannot modify a shopping cart' }); 
+        return res.status(403).send({ message: 'Action Forbidden. Admins cannot modify a shopping cart' });
     }
-    
+
 	const userId = req.user.id;
 	const { productId } = req.params;
 
@@ -170,12 +169,11 @@ module.exports.removeFromCart = (req, res) => {
 			cart.totalPrice = cart.cartItems.reduce((sum, item) => sum + item.subtotal, 0);
 
 			return cart.save()
-			.then(updatedCart => {
-				return res.status(200).send({  
-					message: 'Item successfully removed', 
-					cart: updatedCart
-				});
-			})
+			.then(updatedCart => updatedCart.populate('cartItems.productId'))
+			.then(populatedCart => res.status(200).send({
+				message: 'Item successfully removed',
+				cart: populatedCart
+			}))
 			.catch(error => errorHandler(error, req, res));
 		} else {
 			return res.status(404).send({ message: 'Item not found in cart'});
@@ -190,7 +188,7 @@ module.exports.clearCart = (req, res) => {
 		return res.status(403).send({ message: "Action Forbidden. Admins cannot modify a shopping cart" });
 	}
 
-	const userId = req.user.id
+	const userId = req.user.id;
 
 	return Cart.findOne({ userId: userId })
 	.then(cart => {
@@ -203,12 +201,10 @@ module.exports.clearCart = (req, res) => {
 			cart.totalPrice = 0;
 
 			return cart.save()
-			.then(updatedCart => {
-				return res.status(200).send({
-					message: 'Cart cleared successfully',
-					cart: updatedCart
-				});
-			})
+			.then(updatedCart => res.status(200).send({
+				message: 'Cart cleared successfully',
+				cart: updatedCart
+			}))
 			.catch(error => errorHandler(error, req, res));
 		} else {
 			return res.status(400).send({ message: "Cart is already empty"});

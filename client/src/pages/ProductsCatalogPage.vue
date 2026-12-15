@@ -211,6 +211,8 @@
 import { ref, computed, onMounted, watch } from 'vue';
 import { useProductsStore } from '@/stores/products';
 import { useCartStore } from '@/stores/cart';
+import AddToCart from "../components/AddToCart.vue";
+
 
 const productsStore = useProductsStore();
 const cartStore = useCartStore();

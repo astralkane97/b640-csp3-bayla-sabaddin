@@ -1,0 +1,104 @@
+/* ============================================
+   NewDropsPage — external stylesheet
+   ============================================ */
+
+.new-drops-page {
+  --drip-black: #0a0a0a;
+  --drip-white: #ffffff;
+  --drip-accent: #c6ff00;
+  --drip-muted: #5e5e5e;
+  --drip-dark-muted: #ababab;
+  --drip-surface-container: #f3f0ef;
+  --drip-dark-surface-container: #1b1c1c;
+  --drip-outline: #e3e2e2;
+  --drip-dark-outline: #464747;
+  --drip-warning: #b45309;
+
+  background-color: var(--drip-white);
+  color: var(--drip-black);
+  font-family: 'Commissioner', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.new-drops-page .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-size: 22px;
+}
+
+.new-drops-page .font-headline { font-family: 'Anton', sans-serif; letter-spacing: 0.03em; font-weight: 400; }
+.new-drops-page .font-mono-drip { font-family: 'Reddit Mono', monospace; font-variant-numeric: tabular-nums; }
+.new-drops-page .drip-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.new-drops-page .drip-dot { width: 8px; height: 8px; background-color: var(--drip-accent); display: inline-block; }
+
+/* Navbar */
+.new-drops-page .drip-navbar { background-color: var(--drip-white); border-bottom: 1px solid var(--drip-outline); height: 64px; }
+.new-drops-page .drip-nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--drip-muted); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.new-drops-page .drip-nav-link:hover { color: var(--drip-black); }
+.new-drops-page .drip-nav-link.active { color: var(--drip-black); border-bottom-color: var(--drip-black); }
+.new-drops-page .drip-icon-btn { width: 40px; height: 40px; border: 1px solid transparent; border-radius: 2px; color: var(--drip-black); background: transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.new-drops-page .drip-icon-btn:hover { border-color: var(--drip-outline); }
+.new-drops-page .drip-cart-badge { position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px; background-color: var(--drip-accent); color: var(--drip-black); font-family: 'Reddit Mono', monospace; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Hero */
+.new-drops-page .drip-drop-hero { position: relative; background-color: var(--drip-black); color: var(--drip-white); min-height: 460px; overflow: hidden; }
+.new-drops-page .drip-drop-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.52; }
+.new-drops-page .drip-drop-hero-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.55) 60%, rgba(10,10,10,0.25) 100%); }
+.new-drops-page .drip-drop-title { font-size: clamp(38px, 7vw, 64px); line-height: 1.02; }
+.new-drops-page .hero-subtitle { color: var(--drip-dark-muted); font-size: 16px; max-width: 520px; }
+.new-drops-page .hero-meta-text { color: var(--drip-dark-muted); }
+.new-drops-page .hero-release-pill { border: 1px solid var(--drip-dark-outline); border-radius: 2px; color: var(--drip-white); padding: 8px 12px; }
+.new-drops-page .icon-sm { font-size: 18px; }
+
+/* Badges */
+.new-drops-page .drip-badge-lime { background-color: var(--drip-accent); color: var(--drip-black); font-family: 'Reddit Mono', monospace; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 2px; display: inline-block; text-transform: uppercase; }
+.new-drops-page .drip-badge-dark { background-color: var(--drip-black); color: var(--drip-white); font-family: 'Reddit Mono', monospace; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 2px; display: inline-block; text-transform: uppercase; }
+.new-drops-page .drip-badge-warn { background-color: var(--drip-warning); color: var(--drip-white); font-family: 'Reddit Mono', monospace; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 2px; display: inline-block; text-transform: uppercase; }
+
+/* Release strip */
+.new-drops-page .release-strip { background-color: var(--drip-surface-container); border-bottom: 1px solid var(--drip-outline); }
+.new-drops-page .release-card { background-color: var(--drip-white); border: 1px solid var(--drip-outline); border-radius: 2px; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.new-drops-page .release-card--current { border: 2px solid var(--drip-black); }
+.new-drops-page .release-meta { color: var(--drip-muted); }
+.new-drops-page .release-name { font-size: 15px; }
+
+/* Grid + product cards */
+.new-drops-page .grid-header-border { border-bottom: 1px solid var(--drip-outline); }
+.new-drops-page .drip-capsule-title { font-size: clamp(28px, 4vw, 40px); line-height: 1; }
+.new-drops-page .drip-card { background-color: var(--drip-white); border: 1px solid var(--drip-outline); border-radius: 2px; transition: border-color 0.12s ease-out; }
+.new-drops-page .drip-card:hover { border-color: var(--drip-black); }
+.new-drops-page .drip-product-thumb { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background-color: var(--drip-surface-container); display: block; }
+.new-drops-page .product-badge { top: 12px; left: 12px; }
+.new-drops-page .product-name { font-size: 15px; }
+.new-drops-page .drip-empty-title { font-family: 'Commissioner', sans-serif; font-size: 20px; font-weight: 700; }
+
+/* Labels & mono */
+.new-drops-page .drip-label { font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+.new-drops-page .drip-label-sm { font-size: 11px; font-weight: 600; letter-spacing: 0.75px; text-transform: uppercase; }
+.new-drops-page .drip-mono-sm { font-family: 'Reddit Mono', monospace; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.new-drops-page .drip-mono-md { font-family: 'Reddit Mono', monospace; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* Buttons */
+.new-drops-page .drip-btn-accent { background-color: var(--drip-accent); color: var(--drip-black); border: 1px solid var(--drip-accent); border-radius: 2px; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 12px 22px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.12s ease-out, color 0.12s ease-out, border-color 0.12s ease-out; }
+.new-drops-page .drip-btn-accent:hover { background-color: var(--drip-white); color: var(--drip-black); border-color: var(--drip-white); }
+.new-drops-page .drip-btn-dark { background-color: var(--drip-black); color: var(--drip-white); border: 1px solid var(--drip-black); border-radius: 2px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 10px 14px; width: 100%; transition: background-color 0.12s ease-out, color 0.12s ease-out, border-color 0.12s ease-out; }
+.new-drops-page .drip-btn-dark:hover:not(:disabled) { background-color: var(--drip-accent); color: var(--drip-black); border-color: var(--drip-accent); }
+.new-drops-page .drip-btn-dark:disabled { opacity: 0.6; cursor: not-allowed; }
+.new-drops-page .drip-btn-outline { background-color: transparent; color: var(--drip-black); border: 1px solid var(--drip-black); border-radius: 2px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 8px 16px; text-decoration: none; }
+.new-drops-page .drip-btn-outline:hover { background-color: var(--drip-black); color: var(--drip-white); }
+.new-drops-page .join-btn { font-size: 12px; padding: 8px 12px; }
+
+/* Footer */
+.new-drops-page .drip-footer { background-color: var(--drip-black); color: var(--drip-white); border-top: 1px solid var(--drip-dark-outline); }
+.new-drops-page .drip-footer-input { background-color: var(--drip-dark-surface-container); color: var(--drip-white); border: 1px solid var(--drip-dark-outline); border-radius: 2px; padding: 8px 12px; font-size: 14px; }
+.new-drops-page .drip-footer-input::placeholder { color: var(--drip-dark-muted); }
+.new-drops-page .footer-muted { color: var(--drip-dark-muted); font-size: 14px; }
+.new-drops-page .footer-link { color: var(--drip-dark-muted); text-decoration: none; font-size: 14px; }
+.new-drops-page .footer-link:hover { color: var(--drip-white); }

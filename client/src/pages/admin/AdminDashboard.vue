@@ -32,7 +32,6 @@
         </nav>
       </div>
 
-      <!-- Sidebar Footer (with Logout) -->
       <div class="p-4 d-flex align-items-center justify-content-between gap-2 sidebar-footer">
         <div class="d-flex align-items-center gap-2">
           <div class="d-flex align-items-center justify-content-center font-headline avatar-circle">
@@ -152,7 +151,12 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr v-for="order in recentOrders" :key="order._id">
+                  <tr
+                    v-for="order in recentOrders"
+                    :key="order._id"
+                    class="order-row-clickable"
+                    @click="openOrderModal(order)"
+                  >
                     <td class="font-mono-drip">#{{ order._id.slice(-6).toUpperCase() }}</td>
                     <td>{{ order.userId?.firstName }} {{ order.userId?.lastName }}</td>
                     <td>
@@ -207,20 +211,34 @@
                   <th>Items</th>
                   <th>Status</th>
                   <th class="text-end">Total</th>
+                  <th></th>
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="order in orders" :key="order._id">
+                <tr
+                  v-for="order in orders"
+                  :key="order._id"
+                  class="order-row-clickable"
+                  @click="openOrderModal(order)"
+                >
                   <td class="font-mono-drip">#{{ order._id.slice(-6).toUpperCase() }}</td>
-                  <td>{{ order.userId?.firstName }} {{ order.userId?.lastName }}</td>
+                  <td>
+                    <div>{{ order.userId?.firstName }} {{ order.userId?.lastName }}</div>
+                    <div v-if="order.shipping?.country" class="drip-mono-sm text-muted-custom">
+                      {{ order.shipping.city }}, {{ order.shipping.country }}
+                    </div>
+                  </td>
                   <td class="font-mono-drip">{{ order.productsOrdered?.length || 0 }}</td>
                   <td>
                     <span class="drip-badge" :class="statusClass(order.status)">{{ order.status || 'Pending' }}</span>
                   </td>
                   <td class="font-mono-drip text-end">₱{{ formatPrice(order.totalPrice) }}</td>
+                  <td class="text-end">
+                    <span class="material-symbols-outlined text-muted" style="font-size: 20px;">chevron_right</span>
+                  </td>
                 </tr>
                 <tr v-if="orders.length === 0">
-                  <td colspan="5" class="text-center py-4 text-muted-custom">No orders found.</td>
+                  <td colspan="6" class="text-center py-4 text-muted-custom">No orders found.</td>
                 </tr>
               </tbody>
             </table>
@@ -230,9 +248,18 @@
 
     </main>
 
-    <!-- Modals -->
+    <!-- Product Modals -->
     <CreateProduct ref="createModalRef" @create-success="fetchProducts" />
     <EditProduct ref="editModalRef" @edit-success="fetchProducts" />
+
+    <!-- Order Detail Modal -->
+    <OrderDetailModal
+      :show="showOrderModal"
+      :order="selectedOrder"
+      @close="closeOrderModal"
+      @updated="onOrderUpdated"
+      @deleted="onOrderDeleted"
+    />
   </div>
 </template>
 
@@ -246,6 +273,7 @@ import { useGlobalStore } from '@/stores/global';
 import CreateProduct from '@/components/admin/CreateProduct.vue';
 import RetrieveProduct from '@/components/admin/RetrieveProduct.vue';
 import EditProduct from '@/components/admin/EditProduct.vue';
+import OrderDetailModal from '@/components/admin/OrderDetailModal.vue';
 
 const router = useRouter();
 const notyf = new Notyf();
@@ -258,11 +286,12 @@ const togglingId = ref(null);
 const products = ref([]);
 const orders = ref([]);
 
-// Refs for child modals
 const createModalRef = ref(null);
 const editModalRef = ref(null);
 
-// User info
+const showOrderModal = ref(false);
+const selectedOrder = ref(null);
+
 const userName = computed(() => {
   const details = globalStore.user?.details;
   if (details?.firstName) return `${details.firstName} ${details.lastName || ''}`.trim();
@@ -273,13 +302,14 @@ const userInitials = computed(() => {
   return userName.value.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
 });
 
-// Stats
 const totalSales = computed(() =>
   orders.value.reduce((sum, o) => sum + (Number(o.totalPrice) || 0), 0)
 );
+
 const activeProductCount = computed(() =>
   products.value.filter(p => p.isActive).length
 );
+
 const uniqueCustomerCount = computed(() => {
   const set = new Set(orders.value.map(o => o.userId?._id || o.userId).filter(Boolean));
   return set.size;
@@ -309,8 +339,9 @@ const weeklyRevenue = computed(() => {
 
 function statusClass(status) {
   const s = (status || 'Pending').toLowerCase();
-  if (s === 'delivered' || s === 'completed') return 'drip-badge-success';
+  if (s === 'delivered' || s === 'completed' || s === 'accepted') return 'drip-badge-success';
   if (s === 'shipped') return 'drip-badge-accent';
+  if (s === 'cancelled') return 'drip-badge-muted';
   return 'drip-badge-warning';
 }
 
@@ -350,6 +381,26 @@ function openCreateModal() {
 
 function openEditModal(product) {
   editModalRef.value?.openModal(product);
+}
+
+function openOrderModal(order) {
+  selectedOrder.value = order;
+  showOrderModal.value = true;
+}
+
+function closeOrderModal() {
+  showOrderModal.value = false;
+  selectedOrder.value = null;
+}
+
+function onOrderUpdated(updatedOrder) {
+  const idx = orders.value.findIndex(o => o._id === updatedOrder._id);
+  if (idx !== -1) orders.value[idx] = updatedOrder;
+  fetchOrders();
+}
+
+function onOrderDeleted(orderId) {
+  orders.value = orders.value.filter(o => o._id !== orderId);
 }
 
 async function toggleStatus(product) {

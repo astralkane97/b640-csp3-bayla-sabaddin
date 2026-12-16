@@ -11,6 +11,9 @@ export const useCartStore = defineStore('cart', {
 
   getters: {
     itemCount: (state) => state.items.length,
+
+    totalQuantity: (state) =>
+      state.items.reduce((sum, item) => sum + (item.quantity || 0), 0),
   },
 
   actions: {
@@ -35,28 +38,26 @@ export const useCartStore = defineStore('cart', {
       }
     },
 
-    async addToCart(productId, quantity = 1) {
+    async addToCart(productId, quantity = 1, size = null) {
       this.error = null;
       try {
-        const { data } = await api.post('/cart/add-to-cart', {
-          productId,
-          quantity,
-        });
+        const body = { productId, quantity };
+        if (size) body.size = size;
+        const { data } = await api.post('/cart/add-to-cart', body);
         this.items = data.cart?.cartItems || [];
         this.totalPrice = data.cart?.totalPrice || 0;
       } catch (err) {
         this.error = err.response?.data?.message || 'Failed to add to cart';
-        throw err;  // re-throw so the page can show a toast
+        throw err;
       }
     },
 
-    async updateQuantity(productId, quantity) {
+    async updateQuantity(productId, quantity, size = null) {
       this.error = null;
       try {
-        const { data } = await api.patch('/cart/update-cart-quantity', {
-          productId,
-          quantity,
-        });
+        const body = { productId, quantity };
+        if (size) body.size = size;
+        const { data } = await api.patch('/cart/update-cart-quantity', body);
         this.items = data.cart?.cartItems || [];
         this.totalPrice = data.cart?.totalPrice || 0;
       } catch (err) {
@@ -65,10 +66,14 @@ export const useCartStore = defineStore('cart', {
       }
     },
 
-    async removeItem(productId) {
+    async removeFromCart(productId, size = null) {
       this.error = null;
       try {
-        const { data } = await api.patch(`/cart/${productId}/remove-from-cart`);
+        // Normalize size: treat empty string and literal "null" as no size
+        const cleanSize =
+          size && size !== 'null' ? String(size).trim() : null;
+        const query = cleanSize ? `?size=${encodeURIComponent(cleanSize)}` : '';
+        const { data } = await api.patch(`/cart/${productId}/remove-from-cart${query}`);
         this.items = data.cart?.cartItems || [];
         this.totalPrice = data.cart?.totalPrice || 0;
       } catch (err) {

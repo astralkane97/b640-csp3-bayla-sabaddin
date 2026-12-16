@@ -25,12 +25,9 @@
             <span v-if="cartCount > 0" class="drip-cart-badge">{{ cartCount }}</span>
           </router-link>
 
-          <!-- LOGOUT ICON IF LOGGED IN -->
           <router-link v-if="isLoggedIn" to="/logout" aria-label="Logout" class="drip-icon-btn">
             <span class="material-symbols-outlined" aria-hidden="true">logout</span>
           </router-link>
-          
-          <!-- LOGIN ICON IF NOT LOGGED IN -->
           <router-link v-else to="/login" aria-label="Account" class="drip-icon-btn">
             <span class="material-symbols-outlined" aria-hidden="true">person</span>
           </router-link>
@@ -250,7 +247,11 @@ const currentPage = ref(1);
 const perPage = 9;
 
 const isLoggedIn = computed(() => !!localStorage.getItem('token'));
-const cartCount = computed(() => cartStore.items?.length || 0);
+
+// ✅ Fixed: counts total quantity, not line items
+const cartCount = computed(() =>
+  cartStore.items?.reduce((sum, item) => sum + (item.quantity || 0), 0) || 0
+);
 
 const categories = computed(() => {
   const set = new Set(products.value.map((p) => p.category).filter(Boolean));
@@ -329,6 +330,9 @@ async function addToCart(product) {
 }
 
 onMounted(async () => {
+  if (isLoggedIn.value) {
+    await cartStore.fetchCart();
+  }
   try {
     await productsStore.fetchActiveProducts();
     products.value = productsStore.products || [];

@@ -41,7 +41,7 @@
         <div>
           <h1 class="drip-display-md mb-1">Your Bag</h1>
           <p class="drip-mono-sm mb-0 drip-muted-text">
-            {{ cartStore.items.length }} {{ cartStore.items.length === 1 ? 'ITEM' : 'ITEMS' }}
+            {{ cartCount }} {{ cartCount === 1 ? 'ITEM' : 'ITEMS' }}
           </p>
         </div>
         <button
@@ -148,7 +148,7 @@
 
             <div class="d-flex justify-content-between mb-2">
               <span class="drip-label">Subtotal</span>
-              <span class="drip-mono-md">₱{{ formatPrice(cartStore.totalPrice) }}</span>
+              <span class="drip-mono-md">₱{{ formatPrice(computedSubtotal) }}</span>
             </div>
             <div class="d-flex justify-content-between mb-2 drip-muted-text">
               <span class="drip-label">Shipping</span>
@@ -159,7 +159,7 @@
 
             <div class="d-flex justify-content-between align-items-center mb-4">
               <strong class="drip-label-lg">Total</strong>
-              <strong class="drip-headline-md font-mono-drip">₱{{ formatPrice(cartStore.totalPrice) }}</strong>
+              <strong class="drip-headline-md font-mono-drip">₱{{ formatPrice(computedSubtotal) }}</strong>
             </div>
 
             <router-link to="/checkout" class="drip-btn-accent w-100">
@@ -185,9 +185,13 @@ const router = useRouter();
 const notyf = new Notyf();
 
 const isLoggedIn = computed(() => !!localStorage.getItem('token'));
-const cartCount = computed(() => cartStore.items?.length || 0);
 
-// Helpers handle both populated productId objects and raw string IDs
+// ✅ Fixed: counts total quantity, not line items
+const cartCount = computed(() =>
+  cartStore.items?.reduce((sum, item) => sum + (item.quantity || 0), 0) || 0
+);
+
+// Helpers — handle both populated productId objects and raw string IDs
 const getProductObj = (item) => {
   if (item.productId && typeof item.productId === 'object') return item.productId;
   if (item.product && typeof item.product === 'object') return item.product;
@@ -197,7 +201,16 @@ const getProductId = (item) => getProductObj(item)._id || item.productId || item
 const getProductName = (item) => getProductObj(item).name || 'Product';
 const getProductPrice = (item) => Number(getProductObj(item).price || 0);
 const getProductImage = (item) => getProductObj(item).image || 'https://via.placeholder.com/150?text=No+Image';
-const getSubtotal = (item) => item.subtotal || (getProductPrice(item) * item.quantity);
+
+// Recompute subtotal from live price × quantity, fall back to stored subtotal
+const getSubtotal = (item) => {
+  const price = getProductPrice(item);
+  return price > 0 ? price * item.quantity : Number(item.subtotal || 0);
+};
+
+const computedSubtotal = computed(() =>
+  cartStore.items.reduce((sum, item) => sum + getSubtotal(item), 0)
+);
 
 function formatPrice(val) {
   return Number(val || 0).toLocaleString('en-PH', { minimumFractionDigits: 2 });

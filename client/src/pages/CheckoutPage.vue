@@ -255,7 +255,7 @@ const notyf = new Notyf();
 const cartStore = useCartStore();
 
 const isPlacingOrder = ref(false);
-const deliveryMethod = ref('standard'); // 'standard' or 'express'
+const deliveryMethod = ref('standard');
 
 const shipping = ref({
   firstName: '',
@@ -279,9 +279,11 @@ const countries = [
 ];
 
 const isLoggedIn = computed(() => !!localStorage.getItem('token'));
-const cartCount = computed(() => cartStore.items?.length || 0);
 
-// Helpers
+const cartCount = computed(() =>
+  cartStore.items?.reduce((sum, item) => sum + (item.quantity || 0), 0) || 0
+);
+
 const getProductObj = (item) => {
   if (item.productId && typeof item.productId === 'object') return item.productId;
   if (item.product && typeof item.product === 'object') return item.product;
@@ -314,13 +316,51 @@ function onImgError(e) {
 
 async function placeOrder() {
   if (cartStore.items.length === 0) return;
-  if (!shipping.value.firstName || !shipping.value.street || !shipping.value.country) {
+
+  if (
+    !shipping.value.firstName ||
+    !shipping.value.lastName ||
+    !shipping.value.street ||
+    !shipping.value.city ||
+    !shipping.value.region ||
+    !shipping.value.postalCode ||
+    !shipping.value.country
+  ) {
     notyf.error('Please complete your shipping address.');
     return;
   }
+
+  const cardDigits = (payment.value.card || '').replace(/\D/g, '');
+  if (cardDigits.length < 12) {
+    notyf.error('Please enter a valid card number.');
+    return;
+  }
+  if (!payment.value.expiry || !payment.value.cvc) {
+    notyf.error('Please complete your payment details.');
+    return;
+  }
+
   isPlacingOrder.value = true;
+
   try {
-    await api.post('/orders/checkout');
+    const payload = {
+      shipping: {
+        firstName: shipping.value.firstName.trim(),
+        lastName: shipping.value.lastName.trim(),
+        street: shipping.value.street.trim(),
+        city: shipping.value.city.trim(),
+        region: shipping.value.region.trim(),
+        postalCode: shipping.value.postalCode.trim(),
+        country: shipping.value.country,
+      },
+      payment: {
+        cardLast4: cardDigits.slice(-4),
+        expiry: payment.value.expiry,
+      },
+      deliveryMethod: deliveryMethod.value,
+    };
+
+    await api.post('/orders/checkout', payload);
     notyf.success('Order placed successfully!');
     await cartStore.fetchCart();
     router.push('/products');

@@ -1,0 +1,90 @@
+/* ============================================
+   AboutPage — external stylesheet
+   ============================================ */
+
+.about-page {
+  --drip-black: #0a0a0a;
+  --drip-white: #ffffff;
+  --drip-accent: #c6ff00;
+  --drip-muted: #5e5e5e;
+  --drip-dark-muted: #ababab;
+  --drip-surface-container: #f3f0ef;
+  --drip-dark-surface-container: #1b1c1c;
+  --drip-outline: #e3e2e2;
+  --drip-dark-outline: #464747;
+
+  background-color: var(--drip-white);
+  color: var(--drip-black);
+  font-family: 'Commissioner', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.about-page .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-size: 22px;
+}
+
+.about-page .font-headline { font-family: 'Anton', sans-serif; letter-spacing: 0.03em; font-weight: 400; }
+.about-page .font-mono-drip { font-family: 'Reddit Mono', monospace; font-variant-numeric: tabular-nums; }
+.about-page .drip-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.about-page .drip-dot { width: 8px; height: 8px; background-color: var(--drip-accent); display: inline-block; }
+
+/* Navbar */
+.about-page .drip-navbar { background-color: var(--drip-white); border-bottom: 1px solid var(--drip-outline); height: 64px; }
+.about-page .drip-nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--drip-muted); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.about-page .drip-nav-link:hover { color: var(--drip-black); }
+.about-page .drip-nav-link.active { color: var(--drip-black); border-bottom-color: var(--drip-black); }
+.about-page .drip-icon-btn { width: 40px; height: 40px; border: 1px solid transparent; border-radius: 2px; color: var(--drip-black); background: transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.about-page .drip-icon-btn:hover { border-color: var(--drip-outline); }
+.about-page .drip-cart-badge { position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px; background-color: var(--drip-accent); color: var(--drip-black); font-family: 'Reddit Mono', monospace; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Labels & mono */
+.about-page .drip-label { font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+.about-page .drip-mono-sm { font-family: 'Reddit Mono', monospace; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* Cards & buttons */
+.about-page .drip-card { background-color: var(--drip-white); border: 1px solid var(--drip-outline); border-radius: 2px; }
+.about-page .drip-btn-accent { background-color: var(--drip-accent); color: var(--drip-black); border: 1px solid var(--drip-accent); border-radius: 2px; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 12px 22px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.12s ease-out, color 0.12s ease-out, border-color 0.12s ease-out; }
+.about-page .drip-btn-accent:hover { background-color: var(--drip-black); color: var(--drip-white); border-color: var(--drip-black); }
+.about-page .drip-badge-lime { background-color: var(--drip-accent); color: var(--drip-black); font-family: 'Reddit Mono', monospace; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 2px; display: inline-block; text-transform: uppercase; }
+
+/* Manifesto section */
+.about-page .manifesto-section { background-color: var(--drip-black); color: var(--drip-white); }
+.about-page .about-title { font-size: clamp(38px, 6vw, 60px); line-height: 1.04; }
+.about-page .about-subtitle { color: var(--drip-dark-muted); font-size: 16px; line-height: 1.6; max-width: 520px; }
+.about-page .about-hero-img { width: 100%; height: 400px; object-fit: cover; border: 1px solid var(--drip-dark-outline); border-radius: 2px; display: block; }
+.about-page .about-meta { color: var(--drip-muted); }
+
+/* Specs strip */
+.about-page .specs-strip { background-color: var(--drip-surface-container); border-bottom: 1px solid var(--drip-outline); }
+.about-page .spec-number { font-size: 36px; line-height: 1.1; }
+.about-page .spec-label { color: var(--drip-muted); }
+
+/* Pillars */
+.about-page .section-header-border { border-bottom: 1px solid var(--drip-outline); }
+.about-page .section-title { font-size: clamp(28px, 4vw, 40px); line-height: 1; }
+.about-page .icon-lg { font-size: 28px; }
+.about-page .pillar-title { font-size: 18px; }
+.about-page .pillar-text { color: var(--drip-muted); font-size: 14px; line-height: 1.55; }
+
+/* Flagship */
+.about-page .about-flagship-img { width: 100%; height: 280px; object-fit: cover; border: 1px solid var(--drip-outline); border-radius: 2px; display: block; }
+.about-page .flagship-title { font-size: clamp(24px, 3vw, 36px); line-height: 1.05; }
+.about-page .flagship-text { color: var(--drip-muted); font-size: 15px; }
+
+/* Footer */
+.about-page .drip-footer { background-color: var(--drip-black); color: var(--drip-white); border-top: 1px solid var(--drip-dark-outline); }
+.about-page .drip-footer-input { background-color: var(--drip-dark-surface-container); color: var(--drip-white); border: 1px solid var(--drip-dark-outline); border-radius: 2px; padding: 8px 12px; font-size: 14px; }
+.about-page .drip-footer-input::placeholder { color: var(--drip-dark-muted); }
+.about-page .footer-muted { color: var(--drip-dark-muted); font-size: 14px; }
+.about-page .footer-link { color: var(--drip-dark-muted); text-decoration: none; font-size: 14px; }
+.about-page .footer-link:hover { color: var(--drip-white); }
+.about-page .join-btn { font-size: 12px; padding: 8px 12px; }

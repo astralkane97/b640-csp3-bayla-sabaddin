@@ -1,3 +1,7 @@
+/* ============================================
+   AdminDashboardPage — external stylesheet
+   ============================================ */
+
 .admin-dashboard-page {
   --drip-black: #0a0a0a;
   --drip-white: #ffffff;
@@ -136,6 +140,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+.admin-dashboard-page .drip-mono-md {
+  font-family: 'Reddit Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
 .admin-dashboard-page .drip-headline-lg {
   font-family: 'Anton', sans-serif;
   font-size: 36px;
@@ -265,82 +276,98 @@
 /* Product thumbnails */
 .admin-dashboard-page .admin-product-thumb {
   width: 48px;
-  height: 48px;
+  height: 60px;
   object-fit: cover;
   border-radius: 2px;
+  background-color: var(--drip-surface-container);
+}
+
+.admin-dashboard-page .product-desc-cell {
+  max-width: 280px;
+}
+
+/* Section separators */
+.admin-dashboard-page .section-header-border {
+  border-bottom: 1px solid var(--drip-outline);
+}
+
+/* ============================================
+   Order Detail Modal + clickable rows
+   ============================================ */
+
+.admin-dashboard-page .order-row-clickable {
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.admin-dashboard-page .order-row-clickable:hover {
+  background-color: var(--drip-surface-container);
+}
+
+.admin-dashboard-page .order-detail-modal {
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1050;
+  overflow-y: auto;
+}
+
+.admin-dashboard-page .order-detail-modal .modal-content {
+  background-color: var(--drip-white);
+}
+
+.admin-dashboard-page .order-detail-modal .modal-header {
+  padding: 16px 20px;
+}
+
+.admin-dashboard-page .order-detail-modal .modal-order-id {
+  color: var(--drip-dark-muted);
+  font-size: 12px;
+}
+
+.admin-dashboard-page .order-detail-modal .modal-footer {
+  border-top: 1px solid var(--drip-outline);
+  padding: 16px 20px;
+}
+
+.admin-dashboard-page .order-items-list {
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.admin-dashboard-page .order-item-row {
+  border-bottom: 1px solid var(--drip-outline);
+}
+
+.admin-dashboard-page .order-item-row:last-child {
+  border-bottom: 0;
+}
+
+.admin-dashboard-page .order-item-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
   border: 1px solid var(--drip-outline);
+  border-radius: 2px;
   background-color: var(--drip-surface-container);
   flex-shrink: 0;
 }
 
-/* Keep the main area from overflowing past the screen edge */
-.admin-dashboard-page .main-content-area {
-  min-width: 0;
-}
-
-/* Row action buttons (Edit / Archive / Activate) */
-.admin-dashboard-page .drip-actions {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-.admin-dashboard-page .drip-action-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 30px;
-  padding: 0 10px;
-  border: 1px solid var(--drip-outline);
+.admin-dashboard-page .order-detail-modal select.form-select-sm,
+.admin-dashboard-page .order-detail-modal textarea.form-control-sm {
   border-radius: 2px;
-  background-color: var(--drip-white);
-  color: var(--drip-black);
-  font-size: 11px;
+  border-color: var(--drip-outline);
+  font-size: 13px;
+}
+
+.admin-dashboard-page .order-detail-modal select.form-select-sm:focus,
+.admin-dashboard-page .order-detail-modal textarea.form-control-sm:focus {
+  border-color: var(--drip-black);
+  box-shadow: 0 0 0 1px var(--drip-black);
+}
+
+.admin-dashboard-page .order-detail-modal .drip-label-lg {
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.admin-dashboard-page .drip-action-btn .material-symbols-outlined {
-  font-size: 16px;
-}
-
-.admin-dashboard-page .drip-action-btn:hover {
-  background-color: var(--drip-black);
-  border-color: var(--drip-black);
-  color: var(--drip-white);
-}
-
-.admin-dashboard-page .drip-action-btn.is-danger {
-  color: #b91c1c;
-}
-
-.admin-dashboard-page .drip-action-btn.is-danger:hover {
-  background-color: #b91c1c;
-  border-color: #b91c1c;
-  color: var(--drip-white);
-}
-
-.admin-dashboard-page .drip-action-btn.is-success {
-  color: var(--drip-success);
-}
-
-.admin-dashboard-page .drip-action-btn.is-success:hover {
-  background-color: var(--drip-success);
-  border-color: var(--drip-success);
-  color: var(--drip-white);
-}
-
-.admin-dashboard-page .drip-action-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Keep long descriptions to one line so the table fits */
-.admin-dashboard-page .product-desc-cell {
-  max-width: 380px;
 }

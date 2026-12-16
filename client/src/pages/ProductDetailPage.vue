@@ -25,12 +25,9 @@
             <span v-if="cartCount > 0" class="drip-cart-badge">{{ cartCount }}</span>
           </router-link>
 
-          <!-- LOGOUT ICON IF LOGGED IN -->
           <router-link v-if="isLoggedIn" to="/logout" aria-label="Logout" class="drip-icon-btn">
             <span class="material-symbols-outlined" aria-hidden="true">logout</span>
           </router-link>
-          
-          <!-- LOGIN ICON IF NOT LOGGED IN -->
           <router-link v-else to="/login" aria-label="Account" class="drip-icon-btn">
             <span class="material-symbols-outlined" aria-hidden="true">person</span>
           </router-link>
@@ -140,7 +137,7 @@
               </router-link>
             </div>
 
-            <!-- Accordion (details / shipping) -->
+            <!-- Accordion -->
             <div class="drip-accordion mt-4">
               <details>
                 <summary>
@@ -188,7 +185,11 @@ const addingToCart = ref(false);
 const sizeError = ref(false);
 
 const isLoggedIn = computed(() => !!localStorage.getItem('token'));
-const cartCount = computed(() => cartStore.items?.length || 0);
+
+
+const cartCount = computed(() =>
+  cartStore.items?.reduce((sum, item) => sum + (item.quantity || 0), 0) || 0
+);
 
 const placeholderImg =
   'data:image/svg+xml;utf8,' +
@@ -243,7 +244,7 @@ async function addToCart() {
   sizeError.value = false;
 
   try {
-    await cartStore.addToCart(product.value._id, quantity.value);
+    await cartStore.addToCart(product.value._id, quantity.value, selectedSize.value);
     notyf.success('Added to cart');
   } catch (err) {
     if (err.response?.status === 401) {
@@ -257,8 +258,11 @@ async function addToCart() {
   }
 }
 
-onMounted(() => {
-  fetchProduct(route.params.productId);
+onMounted(async () => {
+  if (isLoggedIn.value) {
+    await cartStore.fetchCart();
+  }
+  await fetchProduct(route.params.productId);
 });
 
 watch(

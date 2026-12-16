@@ -19,8 +19,8 @@ const routes = [
     component: () => import('@/pages/admin/AdminDashboard.vue'),
   },
   { path: '/account', redirect: '/login' },
-  { path: '/new-drops', redirect: '/products' },
-  { path: '/about', redirect: '/products' },
+  { path: '/new-drops', name: 'new-drops', component: () => import('@/pages/NewDropsPage.vue') },
+  { path: '/about', name: 'about', component: () => import('@/pages/AboutPage.vue') },
 ];
 
 export default createRouter({

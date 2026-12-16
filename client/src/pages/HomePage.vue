@@ -25,12 +25,9 @@
             <span v-if="cartCount > 0" class="drip-cart-badge">{{ cartCount }}</span>
           </router-link>
 
-          <!-- LOGOUT ICON IF LOGGED IN -->
           <router-link v-if="isLoggedIn" to="/logout" aria-label="Logout" class="drip-icon-btn">
             <span class="material-symbols-outlined" aria-hidden="true">logout</span>
           </router-link>
-          
-          <!-- LOGIN ICON IF NOT LOGGED IN -->
           <router-link v-else to="/login" aria-label="Account" class="drip-icon-btn">
             <span class="material-symbols-outlined" aria-hidden="true">person</span>
           </router-link>
@@ -41,13 +38,9 @@
     <main class="flex-grow-1 d-flex flex-column">
       <!-- Hero Section -->
       <section class="drip-hero">
-        <!-- Image -->
         <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?q=80&w=2070&auto=format&fit=crop" alt="Streetwear" class="drip-hero-img">
-        
-        <!-- Overlay -->
         <div class="drip-hero-overlay"></div>
-        
-        <!-- Content -->
+
         <div class="position-relative w-100 h-100" style="z-index: 2;">
           <div class="drip-container py-5 py-lg-0">
             <div class="row min-vh-lg-100 align-items-center py-5 py-lg-0">
@@ -122,7 +115,10 @@ const loading = ref(true);
 const featuredProducts = ref([]);
 
 const isLoggedIn = computed(() => !!localStorage.getItem('token'));
-const cartCount = computed(() => cartStore.items?.length || 0);
+
+const cartCount = computed(() =>
+  cartStore.items?.reduce((sum, item) => sum + (item.quantity || 0), 0) || 0
+);
 
 function formatPrice(value) {
   return Number(value || 0).toLocaleString('en-PH', {

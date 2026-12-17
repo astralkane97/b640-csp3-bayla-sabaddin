@@ -18,16 +18,29 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Handle auth errors globally
+const PROTECTED_PATHS = ['/cart', '/checkout', '/account', '/orders', '/admin'];
+
+function isProtectedPage(pathname) {
+  return PROTECTED_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    const status = error.response?.status;
+    const hadToken = !!error.config?.headers?.Authorization;
+    const isLoginCall = /\/users\/(login|google-login)$/.test(error.config?.url || '');
+
+    if (status === 401 && hadToken && !isLoginCall) {
       localStorage.removeItem('token');
-      if (window.location.pathname !== '/login') {
+
+      
+      const path = window.location.pathname;
+      if (isProtectedPage(path)) {
         window.location.href = '/login';
       }
     }
+
     return Promise.reject(error);
   }
 );

@@ -24,10 +24,15 @@
             <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
             <span v-if="cartCount > 0" class="drip-cart-badge">{{ cartCount }}</span>
           </router-link>
-          <router-link v-if="isLoggedIn" to="/logout" aria-label="Logout" class="drip-icon-btn">
-            <span class="material-symbols-outlined" aria-hidden="true">logout</span>
-          </router-link>
-          <router-link v-else to="/login" aria-label="Account" class="drip-icon-btn">
+          <template v-if="isLoggedIn">
+            <router-link to="/account" aria-label="My Account" class="drip-icon-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            </router-link>
+            <router-link to="/logout" aria-label="Logout" class="drip-icon-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+            </router-link>
+          </template>
+          <router-link v-else to="/login" aria-label="Login" class="drip-icon-btn">
             <span class="material-symbols-outlined" aria-hidden="true">person</span>
           </router-link>
         </div>
@@ -131,24 +136,38 @@
       <section class="drip-container pb-5">
         <div class="drip-card p-4 p-md-5">
           <div class="row g-4 align-items-center">
-            <div class="col-12 col-md-6">
-              <img
-                src="https://images.unsplash.com/photo-1567449303078-57ad995bd17f?q=80&w=1200&auto=format&fit=crop"
-                alt="DRIP Flagship Studio in Los Angeles"
-                class="about-flagship-img"
-              />
-            </div>
-            <div class="col-12 col-md-6 d-flex flex-column gap-2">
+            <div class="col-12 d-flex flex-column gap-2">
               <p class="drip-mono-sm mb-0 about-meta">FLAGSHIP &amp; SHOWROOM</p>
-              <h2 class="font-headline text-uppercase mb-1 flagship-title">742 Mercer St, DTLA</h2>
+              <h2 class="font-headline text-uppercase mb-1 flagship-title">777 S Alameda St, DTLA</h2>
               <p class="mb-2 flagship-text">
                 Try on Drop 04 pieces in person, pick up online orders same-day, or browse past archive garments at our Arts District space.
               </p>
               <div class="drip-mono-sm d-flex flex-column gap-1 pt-1">
                 <span>THU – SUN: 12:00 PM – 8:00 PM</span>
-                <span class="about-meta">STUDIO@DRIPWEAR.CO</span>
+                <a href="mailto:studio@dripwear.com" class="about-meta about-email">STUDIO@DRIPWEAR.COM</a>
               </div>
             </div>
+          </div>
+
+          <!-- Map -->
+          <div class="mt-4">
+            <iframe
+              class="about-map"
+              title="Map to the DRIP flagship in Los Angeles, California"
+              src="https://maps.google.com/maps?q=777%20S%20Alameda%20St%2C%20Los%20Angeles%2C%20CA%2090021&z=16&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=777+S+Alameda+St,+Los+Angeles,+CA+90021"
+              target="_blank"
+              rel="noopener"
+              class="drip-mono-sm about-map-link d-inline-flex align-items-center gap-1 mt-2"
+            >
+              OPEN IN GOOGLE MAPS
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+            </a>
           </div>
         </div>
       </section>
@@ -158,7 +177,7 @@
     <footer class="drip-footer mt-auto py-5">
       <div class="drip-container">
         <div class="row g-4">
-          <div class="col-12 col-md-3 d-flex flex-column gap-2">
+          <div class="col-12 col-md-6 d-flex flex-column gap-2">
             <div class="d-flex align-items-center gap-2">
               <span class="font-headline fs-3 text-uppercase">DRIP</span>
               <span class="drip-dot" aria-hidden="true"></span>
@@ -167,27 +186,11 @@
               Small-batch urban streetwear. Designed in Los Angeles.
             </p>
           </div>
-          <div class="col-12 col-md-3 d-flex flex-column gap-2">
-            <h3 class="drip-label mb-1">Shop</h3>
-            <router-link to="/products" class="footer-link">All Products</router-link>
-            <router-link to="/new-drops" class="footer-link">Drop 04</router-link>
-          </div>
-          <div class="col-12 col-md-3 d-flex flex-column gap-2">
-            <h3 class="drip-label mb-1">Support</h3>
-            <router-link to="/products" class="footer-link">Track Order</router-link>
-            <router-link to="/products" class="footer-link">Size Guide</router-link>
-          </div>
-          <div class="col-12 col-md-3 d-flex flex-column gap-2">
-            <h3 class="drip-label mb-1">Drop Alerts</h3>
-            <div class="d-flex gap-2">
-              <input
-                type="email"
-                placeholder="you@domain.com"
-                aria-label="Email for drop alerts"
-                class="form-control drip-footer-input"
-              />
-              <button type="button" class="drip-btn-accent join-btn">Join</button>
-            </div>
+          <div class="col-12 col-md-6 d-flex flex-column gap-2 align-items-md-end">
+            <h3 class="drip-label mb-1">Quick Links</h3>
+            <router-link to="/account" class="footer-link">My Account</router-link>
+            <router-link to="/orders" class="footer-link">My Orders</router-link>
+            <router-link to="/products" class="footer-link">Products</router-link>
           </div>
         </div>
       </div>

@@ -25,6 +25,10 @@
             <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
             <span>Orders</span>
           </a>
+          <a href="#" class="drip-nav-item" :class="{ active: activeTab === 'users' }" @click.prevent="activeTab = 'users'">
+            <span class="material-symbols-outlined" aria-hidden="true">group</span>
+            <span>Users</span>
+          </a>
           <router-link to="/" class="drip-nav-item mt-3 pt-3 sidebar-live-link">
             <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
             <span>Live Store</span>
@@ -246,6 +250,11 @@
         </section>
       </template>
 
+      <!-- ============ USERS TAB ============ -->
+      <template v-if="activeTab === 'users'">
+        <UserManagement />
+      </template>
+
     </main>
 
     <!-- Product Modals -->
@@ -274,6 +283,7 @@ import CreateProduct from '@/components/admin/CreateProduct.vue';
 import RetrieveProduct from '@/components/admin/RetrieveProduct.vue';
 import EditProduct from '@/components/admin/EditProduct.vue';
 import OrderDetailModal from '@/components/admin/OrderDetailModal.vue';
+import UserManagement from '@/components/admin/UserManagement.vue';
 
 const router = useRouter();
 const notyf = new Notyf();

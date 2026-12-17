@@ -211,6 +211,31 @@
   border-color: var(--brand-black);
 }
 
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+  color: var(--light-on-surface-muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--light-outline-variant);
+}
+
+.google-login-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
 .login-submit:disabled {
   opacity: 0.5;
   cursor: not-allowed;

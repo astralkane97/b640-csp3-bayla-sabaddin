@@ -14,7 +14,8 @@
     "notyf": "^3.10.0",
     "pinia": "^4.1.0",
     "vue": "^3.5.46",
-    "vue-router": "^5.6.1"
+    "vue-router": "^5.6.1",
+    "vue3-google-login": "^2.1.4"
   },
   "devDependencies": {
     "@vitejs/devtools": "^0.8.3",

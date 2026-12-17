@@ -1,0 +1,236 @@
+/* ============================================
+   AccountPage — external stylesheet
+   ============================================ */
+
+.account-page {
+  --drip-black: #0a0a0a;
+  --drip-white: #ffffff;
+  --drip-accent: #c6ff00;
+  --drip-muted: #5e5e5e;
+  --drip-surface-container: #f3f0ef;
+  --drip-outline: #e3e2e2;
+  --drip-success: #15803d;
+
+  background-color: var(--drip-white);
+  color: var(--drip-black);
+  font-family: 'Commissioner', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.account-page .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-size: 22px;
+}
+
+.account-page .font-headline {
+  font-family: 'Anton', sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.account-page .font-mono-drip {
+  font-family: 'Reddit Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.account-page .drip-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.account-page .drip-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--drip-accent);
+  display: inline-block;
+}
+
+/* Navbar */
+.account-page .drip-navbar {
+  background-color: var(--drip-white);
+  border-bottom: 1px solid var(--drip-outline);
+  height: 64px;
+}
+
+.account-page .drip-nav-link {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--drip-muted);
+  text-decoration: none;
+  padding: 4px 0;
+}
+
+.account-page .drip-nav-link:hover {
+  color: var(--drip-black);
+}
+
+.account-page .drip-nav-link.active {
+  color: var(--drip-black);
+  border-bottom: 2px solid var(--drip-black);
+}
+
+.account-page .drip-icon-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--drip-black);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.account-page .drip-icon-btn:hover {
+  border-color: var(--drip-outline);
+}
+
+.account-page .drip-cart-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background-color: var(--drip-accent);
+  color: var(--drip-black);
+  font-family: 'Reddit Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Typography */
+.account-page .drip-display-md {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--drip-black);
+  margin: 0;
+}
+
+.account-page .drip-headline-md {
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--drip-black);
+  margin: 0;
+}
+
+.account-page .drip-mono-sm {
+  font-family: 'Reddit Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.account-page .drip-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--drip-muted);
+}
+
+.account-page .text-muted-custom {
+  color: var(--drip-muted);
+}
+
+/* Cards */
+.account-page .drip-card {
+  background-color: var(--drip-white);
+  border: 1px solid var(--drip-outline);
+  border-radius: 2px;
+}
+
+.account-page .card {
+  border-radius: 2px;
+}
+
+/* Inputs */
+.account-page .form-control {
+  border: 1px solid var(--drip-outline);
+  border-radius: 2px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--drip-black);
+  background-color: var(--drip-white);
+}
+
+.account-page .form-control:focus {
+  border-color: var(--drip-black);
+  box-shadow: 0 0 0 1px var(--drip-black);
+}
+
+.account-page .form-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--drip-muted);
+}
+
+/* Buttons */
+.account-page .btn-dark {
+  background-color: var(--drip-black);
+  border-color: var(--drip-black);
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 12px 20px;
+}
+
+.account-page .btn-dark:hover:not(:disabled) {
+  background-color: var(--drip-accent);
+  border-color: var(--drip-accent);
+  color: var(--drip-black);
+}
+
+.account-page .btn-dark:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.account-page .btn-outline-dark {
+  border: 1px solid var(--drip-black);
+  color: var(--drip-black);
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 8px 16px;
+}
+
+.account-page .btn-outline-dark:hover {
+  background-color: var(--drip-black);
+  color: var(--drip-white);
+}
+
+/* Badge */
+.account-page .badge {
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 4px 8px;
+}

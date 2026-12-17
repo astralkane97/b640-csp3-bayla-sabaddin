@@ -57,6 +57,16 @@
         </button>
       </form>
 
+      <!-- Divider -->
+      <div class="login-divider">
+        <span>OR</span>
+      </div>
+
+      <!-- Google Login Button -->
+      <div class="google-login-wrap">
+        <GoogleLogin :callback="handleGoogleResponse" />
+      </div>
+
       <footer class="login-footer">
         <p>
           New to DRIP?
@@ -73,6 +83,7 @@
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { Notyf } from 'notyf';
+import { GoogleLogin } from 'vue3-google-login';
 import api from '@/api/axios';
 import { useGlobalStore } from '@/stores/global';
 
@@ -88,27 +99,20 @@ const isEnabled = computed(() => email.value !== '' && password.value !== '');
 
 async function handleSubmit() {
   if (!isEnabled.value || submitting.value) return;
-
   submitting.value = true;
-
   try {
     const res = await api.post('/users/login', {
       email: email.value,
       password: password.value,
     });
-
     if (res.data?.access) {
       notyf.success('Login Successful');
       localStorage.setItem('token', res.data.access);
-
       if (typeof globalStore.getUserDetails === 'function') {
         await globalStore.getUserDetails(res.data.access);
       }
-
       email.value = '';
       password.value = '';
-
-      // ✅ REDIRECT ADMINS TO DASHBOARD, USERS TO PRODUCTS
       const isAdmin = globalStore.user?.details?.isAdmin === true;
       router.push({ path: isAdmin ? '/admin' : '/products' });
     } else {
@@ -117,7 +121,6 @@ async function handleSubmit() {
   } catch (err) {
     const status = err.response?.status;
     const message = err.response?.data?.message;
-
     if (status === 400 || status === 401 || status === 404) {
       notyf.error(message || 'Invalid email or password.');
     } else if (!err.response) {
@@ -127,6 +130,25 @@ async function handleSubmit() {
     }
   } finally {
     submitting.value = false;
+  }
+}
+
+async function handleGoogleResponse(response) {
+  try {
+    const res = await api.post('/users/google-login', {
+      credential: response.credential,
+    });
+    if (res.data?.access) {
+      notyf.success('Logged in with Google');
+      localStorage.setItem('token', res.data.access);
+      if (typeof globalStore.getUserDetails === 'function') {
+        await globalStore.getUserDetails(res.data.access);
+      }
+      const isAdmin = globalStore.user?.details?.isAdmin === true;
+      router.push({ path: isAdmin ? '/admin' : '/products' });
+    }
+  } catch (err) {
+    notyf.error(err.response?.data?.message || 'Google login failed.');
   }
 }
 </script>

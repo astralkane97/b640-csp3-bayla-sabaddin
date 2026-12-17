@@ -1,0 +1,134 @@
+/* ============================================
+   OrdersPage — external stylesheet
+   ============================================ */
+
+.orders-page {
+  --drip-black: #0a0a0a;
+  --drip-white: #ffffff;
+  --drip-accent: #c6ff00;
+  --drip-muted: #5e5e5e;
+  --drip-dark-muted: #ababab;
+  --drip-surface-container: #f3f0ef;
+  --drip-dark-surface-container: #1b1c1c;
+  --drip-outline: #e3e2e2;
+  --drip-dark-outline: #464747;
+  --drip-danger: #d93025;
+
+  background-color: var(--drip-white);
+  color: var(--drip-black);
+  font-family: 'Commissioner', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.orders-page .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-size: 22px;
+}
+
+.orders-page .font-headline { font-family: 'Anton', sans-serif; letter-spacing: 0.03em; font-weight: 400; }
+.orders-page .font-mono-drip { font-family: 'Reddit Mono', monospace; font-variant-numeric: tabular-nums; }
+.orders-page .drip-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.orders-page .drip-dot { width: 8px; height: 8px; background-color: var(--drip-accent); display: inline-block; }
+
+/* Navbar */
+.orders-page .drip-navbar { background-color: var(--drip-white); border-bottom: 1px solid var(--drip-outline); height: 64px; }
+.orders-page .drip-nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--drip-muted); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.orders-page .drip-nav-link:hover { color: var(--drip-black); }
+.orders-page .drip-nav-link.active { color: var(--drip-black); border-bottom-color: var(--drip-black); }
+.orders-page .drip-icon-btn { width: 40px; height: 40px; border: 1px solid transparent; border-radius: 2px; color: var(--drip-black); background: transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.orders-page .drip-icon-btn:hover { border-color: var(--drip-outline); }
+.orders-page .drip-icon-btn.active { border-color: var(--drip-black); }
+.orders-page .drip-cart-badge { position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px; background-color: var(--drip-accent); color: var(--drip-black); font-family: 'Reddit Mono', monospace; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Labels & mono */
+.orders-page .drip-label { font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+.orders-page .drip-mono-sm { font-family: 'Reddit Mono', monospace; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.orders-page .drip-muted-text { color: var(--drip-muted); }
+
+/* Cards & buttons */
+.orders-page .drip-card { background-color: var(--drip-white); border: 1px solid var(--drip-outline); border-radius: 2px; }
+.orders-page .drip-btn-accent { background-color: var(--drip-accent); color: var(--drip-black); border: 1px solid var(--drip-accent); border-radius: 2px; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 12px 22px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.12s ease-out, color 0.12s ease-out, border-color 0.12s ease-out; cursor: pointer; }
+.orders-page .drip-btn-accent:hover { background-color: var(--drip-black); color: var(--drip-white); border-color: var(--drip-black); }
+.orders-page .drip-btn-outline { background-color: transparent; color: var(--drip-black); border: 1px solid var(--drip-black); border-radius: 2px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 10px 18px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.12s ease-out, color 0.12s ease-out; cursor: pointer; }
+.orders-page .drip-btn-outline:hover { background-color: var(--drip-black); color: var(--drip-white); }
+
+/* Page header */
+.orders-page .section-header-border { border-bottom: 1px solid var(--drip-outline); }
+.orders-page .orders-title { font-size: clamp(36px, 5vw, 56px); line-height: 1; }
+.orders-page .orders-count { color: var(--drip-muted); }
+
+/* Order card */
+.orders-page .order-card { transition: border-color 0.12s ease-out; }
+.orders-page .order-card:hover,
+.orders-page .order-card.is-open { border-color: var(--drip-black); }
+
+.orders-page .order-summary {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 20px 24px;
+  text-align: left;
+  color: inherit;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto auto 24px;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+}
+.orders-page .order-summary:focus-visible { outline: 2px solid var(--drip-accent); outline-offset: -2px; }
+.orders-page .order-id { color: var(--drip-muted); letter-spacing: 0.5px; }
+.orders-page .order-date { font-weight: 600; font-size: 15px; }
+.orders-page .order-items-count { color: var(--drip-muted); font-size: 13px; }
+.orders-page .order-total { font-family: 'Reddit Mono', monospace; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.orders-page .order-chevron { color: var(--drip-muted); transition: transform 0.15s ease-out; }
+.orders-page .order-card.is-open .order-chevron { transform: rotate(180deg); color: var(--drip-black); }
+
+@media (max-width: 767.98px) {
+  .orders-page .order-summary {
+    grid-template-columns: 1fr auto;
+    row-gap: 10px;
+    padding: 16px;
+  }
+  .orders-page .order-items-count { grid-column: 1; }
+  .orders-page .order-chevron { display: none; }
+}
+
+/* Status badges */
+.orders-page .status-badge { font-family: 'Reddit Mono', monospace; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; white-space: nowrap; border: 1px solid transparent; }
+.orders-page .status-pending { background-color: var(--drip-surface-container); color: var(--drip-muted); border-color: var(--drip-outline); }
+.orders-page .status-processing { background-color: var(--drip-black); color: var(--drip-white); }
+.orders-page .status-shipped { background-color: var(--drip-accent); color: var(--drip-black); }
+.orders-page .status-delivered { background-color: transparent; color: var(--drip-black); border-color: var(--drip-black); }
+.orders-page .status-cancelled { background-color: transparent; color: var(--drip-danger); border-color: var(--drip-danger); }
+
+/* Order details */
+.orders-page .order-details { border-top: 1px solid var(--drip-outline); padding: 24px; background-color: var(--drip-surface-container); }
+.orders-page .detail-heading { font-size: 11px; font-weight: 700; letter-spacing: 0.75px; text-transform: uppercase; color: var(--drip-muted); margin-bottom: 12px; }
+
+.orders-page .order-item { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--drip-outline); }
+.orders-page .order-item:last-child { border-bottom: 0; }
+.orders-page .order-thumb { width: 64px; height: 80px; object-fit: cover; border: 1px solid var(--drip-outline); border-radius: 2px; background-color: var(--drip-white); flex-shrink: 0; }
+.orders-page .order-thumb-empty { display: inline-flex; align-items: center; justify-content: center; color: var(--drip-dark-muted); }
+.orders-page .order-item-name { font-weight: 600; font-size: 14px; color: var(--drip-black); text-decoration: none; }
+.orders-page a.order-item-name:hover { text-decoration: underline; }
+.orders-page .order-item-meta { color: var(--drip-muted); font-size: 12px; }
+
+.orders-page .detail-text { font-size: 14px; line-height: 1.55; }
+.orders-page .detail-total-row { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--drip-black); padding-top: 12px; margin-top: 12px; }
+.orders-page .detail-total-value { font-family: 'Reddit Mono', monospace; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Empty / error states */
+.orders-page .orders-empty { padding: 64px 24px; text-align: center; }
+.orders-page .orders-empty-icon { font-size: 40px; color: var(--drip-dark-muted); margin-bottom: 12px; }
+.orders-page .orders-empty-text { color: var(--drip-muted); font-size: 15px; margin-bottom: 20px; }
+
+/* Loading spinner tint */
+.orders-page .spinner-border { color: var(--drip-black); }

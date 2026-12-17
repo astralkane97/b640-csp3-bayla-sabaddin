@@ -1,0 +1,22 @@
+/* Footer — same spec as new-drops.css / about.css.
+   Paste at the bottom of product-detail.css (it also covers the Home page). */
+.home-page .drip-footer,
+.product-detail-page .drip-footer { background-color: #0a0a0a; color: #ffffff; border-top: 1px solid #464747; }
+
+.home-page .drip-footer .font-headline,
+.product-detail-page .drip-footer .font-headline { font-family: 'Anton', sans-serif; letter-spacing: 0.03em; font-weight: 400; }
+
+.home-page .drip-footer .drip-dot,
+.product-detail-page .drip-footer .drip-dot { width: 8px; height: 8px; background-color: #c6ff00; display: inline-block; }
+
+.home-page .drip-footer .drip-label,
+.product-detail-page .drip-footer .drip-label { font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+
+.home-page .footer-muted,
+.product-detail-page .footer-muted { color: #ababab; font-size: 14px; }
+
+.home-page .footer-link,
+.product-detail-page .footer-link { color: #ababab; text-decoration: none; font-size: 14px; }
+
+.home-page .footer-link:hover,
+.product-detail-page .footer-link:hover { color: #ffffff; }

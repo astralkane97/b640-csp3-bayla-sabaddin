@@ -18,7 +18,8 @@ const routes = [
     name: 'admin-dashboard',
     component: () => import('@/pages/admin/AdminDashboard.vue'),
   },
-  { path: '/account', redirect: '/login' },
+  { path: '/account', name: 'account', component: () => import('@/pages/AccountPage.vue') },
+  { path: '/orders', name: 'orders', component: () => import('@/pages/OrdersPage.vue') },
   { path: '/new-drops', name: 'new-drops', component: () => import('@/pages/NewDropsPage.vue') },
   { path: '/about', name: 'about', component: () => import('@/pages/AboutPage.vue') },
 ];

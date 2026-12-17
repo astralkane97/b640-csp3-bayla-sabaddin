@@ -25,10 +25,15 @@
             <span v-if="cartCount > 0" class="drip-cart-badge">{{ cartCount }}</span>
           </router-link>
 
-          <router-link v-if="isLoggedIn" to="/logout" aria-label="Logout" class="drip-icon-btn">
-            <span class="material-symbols-outlined" aria-hidden="true">logout</span>
-          </router-link>
-          <router-link v-else to="/login" aria-label="Account" class="drip-icon-btn">
+          <template v-if="isLoggedIn">
+            <router-link to="/account" aria-label="My Account" class="drip-icon-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            </router-link>
+            <router-link to="/logout" aria-label="Logout" class="drip-icon-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+            </router-link>
+          </template>
+          <router-link v-else to="/login" aria-label="Login" class="drip-icon-btn">
             <span class="material-symbols-outlined" aria-hidden="true">person</span>
           </router-link>
         </div>
@@ -161,6 +166,29 @@
         </div>
       </div>
     </main>
+
+    <!-- Footer -->
+    <footer class="drip-footer mt-auto py-5">
+      <div class="drip-container">
+        <div class="row g-4">
+          <div class="col-12 col-md-6 d-flex flex-column gap-2">
+            <div class="d-flex align-items-center gap-2">
+              <span class="font-headline fs-3 text-uppercase">DRIP</span>
+              <span class="drip-dot" aria-hidden="true"></span>
+            </div>
+            <p class="mb-0 footer-muted">
+              Small-batch urban streetwear. Designed in Los Angeles.
+            </p>
+          </div>
+          <div class="col-12 col-md-6 d-flex flex-column gap-2 align-items-md-end">
+            <h3 class="drip-label mb-1">Quick Links</h3>
+            <router-link to="/account" class="footer-link">My Account</router-link>
+            <router-link to="/orders" class="footer-link">My Orders</router-link>
+            <router-link to="/products" class="footer-link">Products</router-link>
+          </div>
+        </div>
+      </div>
+    </footer>
   </div>
 </template>
 

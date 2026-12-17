@@ -76,15 +76,19 @@
 .about-page .pillar-text { color: var(--drip-muted); font-size: 14px; line-height: 1.55; }
 
 /* Flagship */
-.about-page .about-flagship-img { width: 100%; height: 280px; object-fit: cover; border: 1px solid var(--drip-outline); border-radius: 2px; display: block; }
 .about-page .flagship-title { font-size: clamp(24px, 3vw, 36px); line-height: 1.05; }
 .about-page .flagship-text { color: var(--drip-muted); font-size: 15px; }
 
+/* Map */
+.about-page .about-map { width: 100%; height: 340px; border: 1px solid var(--drip-outline); border-radius: 2px; display: block; filter: grayscale(0.35); }
+.about-page .about-map-link { color: var(--drip-black); text-decoration: none; }
+.about-page .about-map-link:hover { text-decoration: underline; }
+.about-page .about-map-link .material-symbols-outlined { font-size: 16px; }
+.about-page .about-email { text-decoration: none; }
+.about-page .about-email:hover { color: var(--drip-black); text-decoration: underline; }
+
 /* Footer */
 .about-page .drip-footer { background-color: var(--drip-black); color: var(--drip-white); border-top: 1px solid var(--drip-dark-outline); }
-.about-page .drip-footer-input { background-color: var(--drip-dark-surface-container); color: var(--drip-white); border: 1px solid var(--drip-dark-outline); border-radius: 2px; padding: 8px 12px; font-size: 14px; }
-.about-page .drip-footer-input::placeholder { color: var(--drip-dark-muted); }
 .about-page .footer-muted { color: var(--drip-dark-muted); font-size: 14px; }
 .about-page .footer-link { color: var(--drip-dark-muted); text-decoration: none; font-size: 14px; }
 .about-page .footer-link:hover { color: var(--drip-white); }
-.about-page .join-btn { font-size: 12px; padding: 8px 12px; }

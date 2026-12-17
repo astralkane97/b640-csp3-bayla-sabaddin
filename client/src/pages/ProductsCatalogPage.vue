@@ -25,10 +25,15 @@
             <span v-if="cartCount > 0" class="drip-cart-badge">{{ cartCount }}</span>
           </router-link>
 
-          <router-link v-if="isLoggedIn" to="/logout" aria-label="Logout" class="drip-icon-btn">
-            <span class="material-symbols-outlined" aria-hidden="true">logout</span>
-          </router-link>
-          <router-link v-else to="/login" aria-label="Account" class="drip-icon-btn">
+          <template v-if="isLoggedIn">
+            <router-link to="/account" aria-label="My Account" class="drip-icon-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            </router-link>
+            <router-link to="/logout" aria-label="Logout" class="drip-icon-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+            </router-link>
+          </template>
+          <router-link v-else to="/login" aria-label="Login" class="drip-icon-btn">
             <span class="material-symbols-outlined" aria-hidden="true">person</span>
           </router-link>
         </div>

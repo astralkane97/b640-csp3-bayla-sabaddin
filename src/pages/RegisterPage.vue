@@ -118,7 +118,7 @@
         <footer class="pt-3 drip-footer-border text-center">
           <p class="drip-muted mb-0">
             Already have an account?
-            <router-link to="/login" class="drip-link fw-semibold text-uppercase register-link">
+            <router-link :to="{ path: '/login', query: route.query }" class="drip-link fw-semibold text-uppercase register-link">
               Sign in
             </router-link>
           </p>
@@ -131,11 +131,11 @@
 
 <script setup>
 import { ref, computed } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { Notyf } from 'notyf';
-import '@/assets/css/pages/register.css';
 import api from '@/api/axios';
 
+const route = useRoute();
 const router = useRouter();
 const notyf = new Notyf();
 
@@ -180,7 +180,7 @@ async function handleSubmit() {
       password.value = '';
       confirmPass.value = '';
 
-      router.push({ path: '/login' });
+      router.push({ path: '/login', query: route.query });
     } else {
       notyf.error('Registration Failed. Please contact administrator.');
     }

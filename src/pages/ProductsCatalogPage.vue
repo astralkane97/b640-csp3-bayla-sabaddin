@@ -17,7 +17,7 @@
         </nav>
 
         <div class="d-flex align-items-center gap-2">
-          <button type="button" aria-label="Search catalog" class="drip-icon-btn">
+          <button type="button" aria-label="Search catalog" class="drip-icon-btn" @click="focusSearch">
             <span class="material-symbols-outlined" aria-hidden="true">search</span>
           </button>
           <router-link to="/cart" aria-label="Cart" class="drip-icon-btn position-relative">
@@ -73,6 +73,7 @@
           <div class="drip-border-bottom pb-4">
             <h2 class="drip-label mb-3">Search</h2>
             <input
+              ref="searchInput"
               v-model="searchQuery"
               type="search"
               class="form-control drip-select"
@@ -218,11 +219,26 @@
 
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue';
+import { useRouter } from 'vue-router';
+import { Notyf } from 'notyf';
 import { useProductsStore } from '@/stores/products';
 import { useCartStore } from '@/stores/cart';
 
+const router = useRouter();
+
+// Send to login, remembering where to come back to
+function goToLogin(target) {
+  router.push({ path: '/login', query: { redirect: target || router.currentRoute.value.fullPath } });
+}
+const notyf = new Notyf();
 const productsStore = useProductsStore();
 const cartStore = useCartStore();
+const searchInput = ref(null);
+
+function focusSearch() {
+  searchInput.value?.focus();
+  searchInput.value?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 
 const products = ref([]);
 const loading = ref(true);
@@ -285,7 +301,7 @@ const filteredProducts = computed(() => {
     case 'price-asc': list.sort((a, b) => a.price - b.price); break;
     case 'price-desc': list.sort((a, b) => b.price - a.price); break;
     case 'name-asc': list.sort((a, b) => (a.name || '').localeCompare(b.name || '')); break;
-    default: list.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+    default: list.sort((a, b) => new Date(b.createdOn || 0) - new Date(a.createdOn || 0));
   }
   return list;
 });
@@ -324,20 +340,48 @@ function formatPrice(value) {
 }
 
 async function addToCart(product) {
+  if (!isLoggedIn.value) {
+    notyf.error('Please log in to add items to your cart.');
+    goToLogin(`/products/${product._id}`);
+    return;
+  }
+  // Products with more than one size need a size picked on the product page
+  if ((product.sizes?.length || 0) > 1) {
+    notyf.success('Choose a size to add this item.');
+    router.push(`/products/${product._id}`);
+    return;
+  }
   addingToCart.value = product._id;
   try {
-    await cartStore.addToCart(product._id, 1);
+    const size = product.sizes?.length === 1 ? product.sizes[0] : null;
+    await cartStore.addToCart(product._id, 1, size);
+    notyf.success('Added to cart');
   } catch (err) {
-    console.error('Failed to add to cart:', err);
+    const status = err.response?.status;
+    if (status === 401) {
+      notyf.error('Please log in to add items to your cart.');
+      goToLogin(`/products/${product._id}`);
+    } else if (status === 403) {
+      notyf.error('Admin accounts cannot shop. Log in as a customer.');
+    } else {
+      notyf.error(err.response?.data?.message || 'Could not add to cart.');
+    }
   } finally {
     addingToCart.value = null;
   }
 }
 
-onMounted(async () => {
-  if (isLoggedIn.value) {
+// Never let the cart block the page: 404 = no cart yet, 403 = admin account
+async function safeFetchCart() {
+  try {
     await cartStore.fetchCart();
+  } catch (err) {
+    if (![403, 404].includes(err?.response?.status)) console.error('fetchCart:', err);
   }
+}
+
+onMounted(async () => {
+  if (isLoggedIn.value) safeFetchCart();
   try {
     await productsStore.fetchActiveProducts();
     products.value = productsStore.products || [];

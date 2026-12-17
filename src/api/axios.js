@@ -18,12 +18,15 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
+// Pages that only make sense when logged in.
+// Everything else (home, shop, product pages, new drops, about) stays open to visitors.
 const PROTECTED_PATHS = ['/cart', '/checkout', '/account', '/orders', '/admin'];
 
 function isProtectedPage(pathname) {
   return PROTECTED_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
+// Handle auth errors globally
 api.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -31,13 +34,16 @@ api.interceptors.response.use(
     const hadToken = !!error.config?.headers?.Authorization;
     const isLoginCall = /\/users\/(login|google-login)$/.test(error.config?.url || '');
 
+    // A 401 on an authenticated request means the session is expired or invalid.
+    // (A 401 from the login form itself just means a wrong password, so ignore that.)
     if (status === 401 && hadToken && !isLoginCall) {
       localStorage.removeItem('token');
 
-      
+      // Only force a sign-in on pages that need one; visitors keep browsing public pages.
       const path = window.location.pathname;
       if (isProtectedPage(path)) {
-        window.location.href = '/login';
+        const back = encodeURIComponent(path + window.location.search);
+        window.location.href = `/login?redirect=${back}`;
       }
     }
 

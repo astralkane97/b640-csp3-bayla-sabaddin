@@ -132,7 +132,7 @@
                 type="button"
                 class="btn btn-drip-primary flex-grow-1"
                 @click="addToCart"
-                :disabled="addingToCart || (product.sizes?.length && !selectedSize)"
+                :disabled="addingToCart"
               >
                 <span v-if="addingToCart" class="spinner-border spinner-border-sm me-2"></span>
                 {{ addingToCart ? 'Adding...' : 'Add to Cart' }}
@@ -201,6 +201,11 @@ import { useCartStore } from '@/stores/cart';
 
 const route = useRoute();
 const router = useRouter();
+
+// Send to login, remembering where to come back to
+function goToLogin(target) {
+  router.push({ path: '/login', query: { redirect: target || router.currentRoute.value.fullPath } });
+}
 const cartStore = useCartStore();
 const notyf = new Notyf();
 
@@ -263,6 +268,12 @@ async function fetchProduct(id) {
 async function addToCart() {
   if (!product.value) return;
 
+  if (!isLoggedIn.value) {
+    notyf.error('Please log in to add items to your cart.');
+    goToLogin();
+    return;
+  }
+
   if (product.value.sizes?.length && !selectedSize.value) {
     sizeError.value = true;
     return;
@@ -277,7 +288,9 @@ async function addToCart() {
   } catch (err) {
     if (err.response?.status === 401) {
       notyf.error('Please log in to add items to your cart.');
-      router.push({ path: '/login' });
+      goToLogin();
+    } else if (err.response?.status === 403) {
+      notyf.error('Admin accounts cannot shop. Log in as a customer.');
     } else {
       notyf.error(err.response?.data?.message || 'Could not add to cart.');
     }
@@ -286,10 +299,17 @@ async function addToCart() {
   }
 }
 
-onMounted(async () => {
-  if (isLoggedIn.value) {
+// Never let the cart block the page: 404 = no cart yet, 403 = admin account
+async function safeFetchCart() {
+  try {
     await cartStore.fetchCart();
+  } catch (err) {
+    if (![403, 404].includes(err?.response?.status)) console.error('fetchCart:', err);
   }
+}
+
+onMounted(async () => {
+  if (isLoggedIn.value) safeFetchCart();
   await fetchProduct(route.params.productId);
 });
 

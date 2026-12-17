@@ -70,7 +70,7 @@
       <footer class="login-footer">
         <p>
           New to DRIP?
-          <router-link to="/register" class="login-link login-link--bold">
+          <router-link :to="{ path: '/register', query: route.query }" class="login-link login-link--bold">
             Create an account
           </router-link>
         </p>
@@ -81,13 +81,25 @@
 
 <script setup>
 import { ref, computed } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { Notyf } from 'notyf';
 import { GoogleLogin } from 'vue3-google-login';
 import api from '@/api/axios';
 import { useGlobalStore } from '@/stores/global';
 
+const route = useRoute();
 const router = useRouter();
+
+// Where to go after signing in: admins → dashboard; members → the page they came from
+function afterLoginPath(isAdmin) {
+  if (isAdmin) return '/admin';
+  const target = route.query.redirect;
+  // Only allow internal paths (blocks redirects to other sites)
+  if (typeof target === 'string' && target.startsWith('/') && !target.startsWith('//') && !target.startsWith('/login')) {
+    return target;
+  }
+  return '/products';
+}
 const notyf = new Notyf();
 const globalStore = useGlobalStore();
 
@@ -114,7 +126,7 @@ async function handleSubmit() {
       email.value = '';
       password.value = '';
       const isAdmin = globalStore.user?.details?.isAdmin === true;
-      router.push({ path: isAdmin ? '/admin' : '/products' });
+      router.push(afterLoginPath(isAdmin));
     } else {
       notyf.error('Login failed — no token returned.');
     }
@@ -145,7 +157,7 @@ async function handleGoogleResponse(response) {
         await globalStore.getUserDetails(res.data.access);
       }
       const isAdmin = globalStore.user?.details?.isAdmin === true;
-      router.push({ path: isAdmin ? '/admin' : '/products' });
+      router.push(afterLoginPath(isAdmin));
     }
   } catch (err) {
     notyf.error(err.response?.data?.message || 'Google login failed.');

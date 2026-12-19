@@ -1,0 +1,71 @@
+/* ============================================
+   Mobile layout fixes — import LAST in main.js
+   ============================================ */
+
+/* Images never overflow their container */
+img { max-width: 100%; }
+
+/* ---------- Store pages ---------- */
+@media (max-width: 575.98px) {
+  /* Slightly tighter page padding on phones */
+  .drip-container { padding-left: 16px !important; padding-right: 16px !important; }
+
+  /* Big headlines scale down */
+  .drip-display-lg { font-size: clamp(32px, 9vw, 44px) !important; line-height: 1.05 !important; }
+  .drip-display-md { font-size: clamp(28px, 8vw, 36px) !important; line-height: 1.05 !important; }
+
+  /* Footer quick links line up left on phones */
+  .drip-footer .align-items-md-end { align-items: flex-start !important; }
+
+  /* Google Map shorter on phones */
+  .about-page .about-map { height: 260px; }
+}
+
+/* Make sure tables can scroll sideways instead of squashing */
+.table-responsive { -webkit-overflow-scrolling: touch; }
+
+/* ---------- Admin dashboard ---------- */
+@media (max-width: 991.98px) {
+  .admin-dashboard-page { flex-direction: column !important; }
+
+  /* Sidebar becomes a top bar */
+  .admin-dashboard-page .drip-sidebar {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    position: sticky !important;
+    top: 0;
+    left: auto;
+    z-index: 1020;
+    flex-direction: column !important;
+  }
+  .admin-dashboard-page .drip-sidebar > div:first-child { padding: 12px 16px !important; gap: 12px !important; }
+
+  /* Tabs scroll sideways in one row */
+  .admin-dashboard-page .drip-sidebar nav {
+    flex-direction: row !important;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 4px !important;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .admin-dashboard-page .drip-sidebar nav::-webkit-scrollbar { display: none; }
+  .admin-dashboard-page .drip-nav-item { white-space: nowrap; flex-shrink: 0; }
+  .admin-dashboard-page .sidebar-live-link { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
+
+  /* Compact user strip */
+  .admin-dashboard-page .sidebar-footer { padding: 8px 16px !important; }
+
+  /* Content fills the width */
+  .admin-dashboard-page .main-content-area { margin-left: 0 !important; width: 100% !important; padding: 16px !important; }
+}
+
+/* User Management filters stack on phones */
+@media (max-width: 575.98px) {
+  .user-management .um-input { max-width: none; width: 100%; }
+  .user-management .um-tabs { width: 100%; }
+  .user-management .um-tab { flex: 1; }
+}

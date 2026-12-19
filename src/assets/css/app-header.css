@@ -1,0 +1,81 @@
+/* ============================================
+   AppHeader — shared header + mobile menu
+   ============================================ */
+
+.app-header {
+  --ah-black: #0a0a0a;
+  --ah-white: #ffffff;
+  --ah-accent: #c6ff00;
+  --ah-muted: #5e5e5e;
+  --ah-outline: #e3e2e2;
+  --ah-surface: #f3f0ef;
+
+  position: sticky;
+  z-index: 1030;
+  background-color: var(--ah-white);
+  border-bottom: 1px solid var(--ah-outline);
+  min-height: 64px;
+}
+
+/* Base header styles so the header looks right on every page */
+.app-header .drip-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.app-header .font-headline { font-family: 'Anton', sans-serif; letter-spacing: 0.03em; font-weight: 400; }
+.app-header .drip-dot { width: 8px; height: 8px; background-color: var(--ah-accent); display: inline-block; }
+.app-header .drip-nav-link { font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ah-muted); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.app-header .drip-nav-link:hover { color: var(--ah-black); }
+.app-header .drip-nav-link.active { color: var(--ah-black); border-bottom-color: var(--ah-black); }
+.app-header .drip-icon-btn { width: 40px; height: 40px; border: 1px solid transparent; border-radius: 2px; color: var(--ah-black); background: transparent; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; padding: 0; }
+.app-header .drip-icon-btn:hover { border-color: var(--ah-outline); }
+.app-header .drip-cart-badge { position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px; background-color: var(--ah-accent); color: var(--ah-black); font-family: 'Reddit Mono', monospace; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+.app-header .material-symbols-outlined { font-size: 22px; line-height: 1; }
+
+/* Bootstrap's d-none on links needs display back when shown */
+.app-header .drip-icon-btn.d-none { display: none !important; }
+@media (min-width: 576px) { .app-header .drip-icon-btn.d-sm-inline-flex { display: inline-flex !important; } }
+@media (min-width: 768px) { .app-header .drip-icon-btn.d-md-inline-flex { display: inline-flex !important; } }
+
+/* ---------- Mobile menu panel ---------- */
+.app-mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--ah-white);
+  border-bottom: 1px solid var(--ah-outline);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  padding: 8px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+}
+
+.app-mobile-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--ah-black);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ah-outline);
+}
+.app-mobile-link:last-child { border-bottom: 0; }
+.app-mobile-link.active { box-shadow: inset 3px 0 0 var(--ah-accent); padding-left: 12px; }
+.app-mobile-link--sub { font-size: 13px; font-weight: 600; color: var(--ah-muted); }
+.app-mobile-link--sub .material-symbols-outlined { font-size: 20px; }
+.app-mobile-divider { height: 8px; background-color: var(--ah-surface); margin: 8px -24px; }
+
+/* Slide-down animation */
+.app-menu-enter-active, .app-menu-leave-active { transition: opacity 0.15s ease, transform 0.15s ease; }
+.app-menu-enter-from, .app-menu-leave-to { opacity: 0; transform: translateY(-6px); }
+
+/* Tighter side padding on small phones */
+@media (max-width: 575.98px) {
+  .app-header .drip-container { padding: 0 16px; }
+  .app-mobile-menu { padding: 8px 16px 16px; }
+  .app-mobile-divider { margin: 8px -16px; }
+}

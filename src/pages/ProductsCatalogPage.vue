@@ -1,44 +1,7 @@
 <template>
   <div class="products-catalog-page d-flex flex-column min-vh-100">
 
-    <!-- Sticky Top Navbar -->
-    <header class="sticky-top drip-navbar d-flex align-items-center">
-      <div class="drip-container w-100 d-flex align-items-center justify-content-between gap-4">
-        <router-link to="/" class="text-decoration-none d-inline-flex align-items-center gap-1">
-          <span class="font-headline fs-3 text-uppercase text-dark">DRIP</span>
-          <span class="drip-dot" aria-hidden="true"></span>
-        </router-link>
-
-        <nav aria-label="Primary" class="d-none d-md-flex align-items-center gap-4">
-          <router-link to="/" class="drip-nav-link">Home</router-link>
-          <router-link to="/products" class="drip-nav-link active">Shop</router-link>
-          <router-link to="/new-drops" class="drip-nav-link">New Drops</router-link>
-          <router-link to="/about" class="drip-nav-link">About</router-link>
-        </nav>
-
-        <div class="d-flex align-items-center gap-2">
-          <button type="button" aria-label="Search catalog" class="drip-icon-btn" @click="focusSearch">
-            <span class="material-symbols-outlined" aria-hidden="true">search</span>
-          </button>
-          <router-link to="/cart" aria-label="Cart" class="drip-icon-btn position-relative">
-            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
-            <span v-if="cartCount > 0" class="drip-cart-badge">{{ cartCount }}</span>
-          </router-link>
-
-          <template v-if="isLoggedIn">
-            <router-link to="/account" aria-label="My Account" class="drip-icon-btn">
-              <span class="material-symbols-outlined" aria-hidden="true">person</span>
-            </router-link>
-            <router-link to="/logout" aria-label="Logout" class="drip-icon-btn">
-              <span class="material-symbols-outlined" aria-hidden="true">logout</span>
-            </router-link>
-          </template>
-          <router-link v-else to="/login" aria-label="Login" class="drip-icon-btn">
-            <span class="material-symbols-outlined" aria-hidden="true">person</span>
-          </router-link>
-        </div>
-      </div>
-    </header>
+    <AppHeader />
 
     <main class="flex-grow-1 drip-container w-100 py-5">
       <!-- Breadcrumb -->
@@ -218,6 +181,7 @@
 </template>
 
 <script setup>
+import AppHeader from '@/components/AppHeader.vue';
 import { ref, computed, onMounted, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { Notyf } from 'notyf';
@@ -315,6 +279,11 @@ const paginatedProducts = computed(() => {
 watch([searchQuery, selectedCategories, selectedSizes, priceMin, priceMax, sortBy], () => {
   currentPage.value = 1;
 }, { deep: true });
+
+// Pagination doesn't change the URL, so scroll up manually when the page changes
+watch(currentPage, () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 
 function toggleSize(size) {
   const i = selectedSizes.value.indexOf(size);

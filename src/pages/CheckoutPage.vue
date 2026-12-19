@@ -1,43 +1,7 @@
 <template>
   <div class="checkout-page d-flex flex-column min-vh-100">
 
-    <!-- Sticky Top Navbar -->
-    <header class="sticky-top drip-navbar d-flex align-items-center">
-      <div class="drip-container w-100 d-flex align-items-center justify-content-between gap-4">
-        <router-link to="/" class="text-decoration-none d-inline-flex align-items-center gap-1">
-          <span class="font-headline fs-3 text-uppercase text-dark">DRIP</span>
-          <span class="drip-dot" aria-hidden="true"></span>
-        </router-link>
-
-        <nav aria-label="Primary" class="d-none d-md-flex align-items-center gap-4">
-          <router-link to="/" class="drip-nav-link">Home</router-link>
-          <router-link to="/products" class="drip-nav-link">Shop</router-link>
-          <router-link to="/new-drops" class="drip-nav-link">New Drops</router-link>
-          <router-link to="/about" class="drip-nav-link">About</router-link>
-        </nav>
-
-        <div class="d-flex align-items-center gap-2">
-          <router-link to="/products" aria-label="Search catalog" class="drip-icon-btn">
-            <span class="material-symbols-outlined" aria-hidden="true">search</span>
-          </router-link>
-          <router-link to="/cart" aria-label="Cart" class="drip-icon-btn position-relative">
-            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
-            <span v-if="cartCount > 0" class="drip-cart-badge">{{ cartCount }}</span>
-          </router-link>
-          <template v-if="isLoggedIn">
-            <router-link to="/account" aria-label="My Account" class="drip-icon-btn">
-              <span class="material-symbols-outlined" aria-hidden="true">person</span>
-            </router-link>
-            <router-link to="/logout" aria-label="Logout" class="drip-icon-btn">
-              <span class="material-symbols-outlined" aria-hidden="true">logout</span>
-            </router-link>
-          </template>
-          <router-link v-else to="/login" aria-label="Login" class="drip-icon-btn">
-            <span class="material-symbols-outlined" aria-hidden="true">person</span>
-          </router-link>
-        </div>
-      </div>
-    </header>
+    <AppHeader />
 
     <main class="flex-grow-1 drip-container w-100 py-5">
 
@@ -197,7 +161,7 @@
             <div>
               <div
                 v-for="item in cartStore.items"
-                :key="getProductId(item)"
+                :key="lineKey(item)"
                 class="py-2 d-flex align-items-center justify-content-between gap-3 summary-item-row"
               >
                 <div class="d-flex align-items-center gap-3">
@@ -209,7 +173,7 @@
                   />
                   <div>
                     <p class="fw-semibold mb-0 summary-item-name">{{ getProductName(item) }}</p>
-                    <p class="drip-mono-sm mb-0 drip-muted-text">QTY: {{ item.quantity }}</p>
+                    <p class="drip-mono-sm mb-0 drip-muted-text">QTY: {{ item.quantity }}<template v-if="item.size"> • SIZE: {{ item.size }}</template></p>
                   </div>
                 </div>
                 <span class="drip-mono-md">₱{{ formatPrice(getSubtotal(item)) }}</span>
@@ -249,6 +213,7 @@
 </template>
 
 <script setup>
+import AppHeader from '@/components/AppHeader.vue';
 import { ref, computed, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { Notyf } from 'notyf';
@@ -256,6 +221,11 @@ import api from '@/api/axios';
 import { useCartStore } from '@/stores/cart';
 
 const router = useRouter();
+
+// Send to login, remembering where to come back to
+function goToLogin(target) {
+  router.push({ path: '/login', query: { redirect: target || router.currentRoute.value.fullPath } });
+}
 const notyf = new Notyf();
 const cartStore = useCartStore();
 
@@ -298,9 +268,11 @@ const getProductId = (item) => getProductObj(item)._id || item.productId || item
 const getProductName = (item) => getProductObj(item).name || 'Product';
 const getProductPrice = (item) => Number(getProductObj(item).price || 0);
 const getProductImage = (item) => getProductObj(item).image || 'https://via.placeholder.com/150?text=No+Image';
+const lineKey = (item) => `${getProductId(item)}-${item.size || 'nosize'}`;
+// Use the server's subtotal: it's exactly what checkout will charge
 const getSubtotal = (item) => {
-  const price = getProductPrice(item);
-  return price > 0 ? price * item.quantity : Number(item.subtotal || 0);
+  const stored = Number(item.subtotal);
+  return stored > 0 ? stored : getProductPrice(item) * item.quantity;
 };
 
 const computedSubtotal = computed(() =>
@@ -367,8 +339,10 @@ async function placeOrder() {
 
     await api.post('/orders/checkout', payload);
     notyf.success('Order placed successfully!');
-    await cartStore.fetchCart();
-    router.push('/products');
+    // Checkout deletes the cart on the server, so clear it locally
+    cartStore.items = [];
+    if ('totalPrice' in cartStore) cartStore.totalPrice = 0;
+    router.push('/orders');
   } catch (err) {
     notyf.error(err.response?.data?.message || 'Failed to place order.');
   } finally {
@@ -376,11 +350,20 @@ async function placeOrder() {
   }
 }
 
+// Never let the cart block the page: 404 = no cart yet, 403 = admin account
+async function safeFetchCart() {
+  try {
+    await cartStore.fetchCart();
+  } catch (err) {
+    if (![403, 404].includes(err?.response?.status)) console.error('fetchCart:', err);
+  }
+}
+
 onMounted(async () => {
   if (!isLoggedIn.value) {
-    router.push('/login');
+    goToLogin();
     return;
   }
-  await cartStore.fetchCart();
+  await safeFetchCart();
 });
 </script>

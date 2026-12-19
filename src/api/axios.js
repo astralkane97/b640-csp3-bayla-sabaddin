@@ -26,7 +26,6 @@ function isProtectedPage(pathname) {
   return PROTECTED_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
-// Handle auth errors globally
 api.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -34,12 +33,10 @@ api.interceptors.response.use(
     const hadToken = !!error.config?.headers?.Authorization;
     const isLoginCall = /\/users\/(login|google-login)$/.test(error.config?.url || '');
 
-    // A 401 on an authenticated request means the session is expired or invalid.
-    // (A 401 from the login form itself just means a wrong password, so ignore that.)
+
     if (status === 401 && hadToken && !isLoginCall) {
       localStorage.removeItem('token');
 
-      // Only force a sign-in on pages that need one; visitors keep browsing public pages.
       const path = window.location.pathname;
       if (isProtectedPage(path)) {
         const back = encodeURIComponent(path + window.location.search);

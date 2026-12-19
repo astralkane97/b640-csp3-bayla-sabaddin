@@ -26,6 +26,7 @@ import './assets/css/pages/account.css';
 import './assets/css/pages/orderspage.css';
 import './assets/css/pages/footer.css';
 import './assets/css/pages/user-management.css';
+import './assets/css/responsive.css';
 
 
 const app = createApp(App);
